@@ -1,0 +1,709 @@
+{
+  "created_at": "2026-11-23T23:30:38.107584+00:00",
+  "reps": 30,
+  "evals": 100000,
+  "pop_size": 500,
+  "probe_report": [
+    {
+      "domain": "spotify",
+      "mode": "compact80",
+      "natural_inverted": true,
+      "natural_certificate": {
+        "S": [
+          27839,
+          6712,
+          31361,
+          23028,
+          15773,
+          22757,
+          27270,
+          18438,
+          32360,
+          26720,
+          29055,
+          28667,
+          22904,
+          24085,
+          9692,
+          17033,
+          28722,
+          15060,
+          16367,
+          17414,
+          27175
+        ],
+        "specialist": 1067,
+        "sigma_T": 0.09357893099994641,
+        "w_over_C": 0.1,
+        "C": 100,
+        "inverted": true
+      },
+      "inverted": true,
+      "n": 80,
+      "m": 4,
+      "certificate": {
+        "S": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "specialist": 21,
+        "sigma_T": 0.09357893099994641,
+        "w_over_C": 0.125,
+        "C": 80,
+        "inverted": true,
+        "source": "compact_from_natural"
+      }
+    },
+    {
+      "domain": "fleet",
+      "mode": "compact80",
+      "natural_inverted": true,
+      "natural_certificate": {
+        "S": [
+          16158,
+          37526,
+          40131,
+          10666,
+          18558,
+          43653,
+          34803,
+          12221,
+          34309,
+          4060,
+          27284
+        ],
+        "specialist": 35567,
+        "sigma_T": 0.06987888618665217,
+        "w_over_C": 0.1,
+        "C": 100,
+        "inverted": true
+      },
+      "inverted": true,
+      "n": 80,
+      "m": 4,
+      "certificate": {
+        "S": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "specialist": 11,
+        "sigma_T": 0.06987888618665217,
+        "w_over_C": 0.125,
+        "C": 80,
+        "inverted": true,
+        "source": "compact_from_natural"
+      }
+    },
+    {
+      "domain": "food",
+      "mode": "remap80",
+      "natural_inverted": false,
+      "natural_certificate": null,
+      "inverted": true,
+      "n": 80,
+      "m": 3,
+      "certificate": {
+        "S": [
+          33,
+          34,
+          23,
+          58,
+          46,
+          14,
+          55,
+          37,
+          45,
+          11,
+          8,
+          79,
+          50
+        ],
+        "specialist": 32,
+        "sigma_T": 0.0390695674376218,
+        "w_over_C": 0.125,
+        "C": 80,
+        "inverted": true
+      }
+    },
+    {
+      "domain": "knapsack",
+      "mode": "compact80",
+      "natural_inverted": true,
+      "natural_certificate": {
+        "S": [
+          154,
+          242,
+          112,
+          92,
+          86,
+          139,
+          69,
+          43,
+          203,
+          200,
+          114,
+          246,
+          67,
+          28,
+          39,
+          53,
+          205,
+          244,
+          122,
+          209,
+          79,
+          128,
+          60,
+          13,
+          233,
+          182,
+          127,
+          225,
+          31,
+          63,
+          84,
+          130,
+          44,
+          170,
+          111,
+          228,
+          215,
+          208,
+          224,
+          234,
+          157,
+          222,
+          2,
+          239,
+          109,
+          59,
+          73,
+          33,
+          220,
+          115,
+          190,
+          235,
+          32,
+          196,
+          87
+        ],
+        "specialist": 5,
+        "sigma_T": 0.08368439959504315,
+        "w_over_C": 0.1,
+        "C": 100,
+        "inverted": true
+      },
+      "inverted": true,
+      "n": 80,
+      "m": 10,
+      "certificate": {
+        "S": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "specialist": 55,
+        "sigma_T": 0.08368439959504315,
+        "w_over_C": 0.125,
+        "C": 80,
+        "inverted": true,
+        "source": "compact_from_natural"
+      }
+    }
+  ],
+  "instances": [
+    {
+      "name": "spotify_transfer_band_compact80",
+      "case": "transfer_spotify_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "has_meal_constraint": false,
+      "eps": 0.09357893099994641,
+      "b": 21,
+      "w": 10.0,
+      "C": 80,
+      "step_bound": 20,
+      "seed": 0,
+      "predict": {
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "specialist": 21,
+          "sigma_T": 0.09357893099994641,
+          "w_over_C": 0.125,
+          "C": 80,
+          "inverted": true,
+          "source": "compact_from_natural"
+        },
+        "probe_mode": "compact80",
+        "domain": "spotify",
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "transfer: multi-nutrient theorem names only"
+      },
+      "mat_shape": [
+        80,
+        4
+      ],
+      "lo": [
+        18.0,
+        18.0,
+        18.0,
+        18.0
+      ],
+      "hi": [
+        22.0,
+        22.0,
+        22.0,
+        22.0
+      ],
+      "food_ids_head": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "fleet_transfer_band_compact80",
+      "case": "transfer_fleet_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "has_meal_constraint": false,
+      "eps": 0.06987888618665217,
+      "b": 11,
+      "w": 10.0,
+      "C": 80,
+      "step_bound": 20,
+      "seed": 0,
+      "predict": {
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "specialist": 11,
+          "sigma_T": 0.06987888618665217,
+          "w_over_C": 0.125,
+          "C": 80,
+          "inverted": true,
+          "source": "compact_from_natural"
+        },
+        "probe_mode": "compact80",
+        "domain": "fleet",
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "transfer: multi-nutrient theorem names only"
+      },
+      "mat_shape": [
+        80,
+        4
+      ],
+      "lo": [
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "hi": [
+        12.0,
+        12.0,
+        12.0,
+        12.0
+      ],
+      "food_ids_head": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "food_transfer_band_remap80",
+      "case": "transfer_food_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "has_meal_constraint": false,
+      "eps": 0.0390695674376218,
+      "b": 13,
+      "w": 10.0,
+      "C": 80,
+      "step_bound": 20,
+      "seed": 0,
+      "predict": {
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "certificate": {
+          "S": [
+            33,
+            34,
+            23,
+            58,
+            46,
+            14,
+            55,
+            37,
+            45,
+            11,
+            8,
+            79,
+            50
+          ],
+          "specialist": 32,
+          "sigma_T": 0.0390695674376218,
+          "w_over_C": 0.125,
+          "C": 80,
+          "inverted": true
+        },
+        "probe_mode": "remap80",
+        "domain": "food",
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "transfer: multi-nutrient theorem names only"
+      },
+      "mat_shape": [
+        80,
+        3
+      ],
+      "lo": [
+        12.0,
+        12.0,
+        12.0
+      ],
+      "hi": [
+        18.0,
+        18.0,
+        18.0
+      ],
+      "food_ids_head": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "knapsack_transfer_window_compact80",
+      "case": "transfer_knapsack_inverted",
+      "kmin": 5,
+      "kmax": 70,
+      "has_meal_constraint": false,
+      "eps": 0.08368439959504315,
+      "b": 55,
+      "w": 10.0,
+      "C": 80,
+      "step_bound": 20,
+      "seed": 0,
+      "predict": {
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "specialist": 55,
+          "sigma_T": 0.08368439959504315,
+          "w_over_C": 0.125,
+          "C": 80,
+          "inverted": true,
+          "source": "compact_from_natural"
+        },
+        "probe_mode": "compact80",
+        "domain": "knapsack",
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "transfer: multi-nutrient theorem names only"
+      },
+      "mat_shape": [
+        80,
+        10
+      ],
+      "lo": [
+        30.937983632697087,
+        30.937750289223104,
+        30.93799745943947,
+        30.937988227310747,
+        30.9375,
+        30.9375,
+        30.938022548771222,
+        30.937500000000004,
+        30.93725874747538,
+        30.937253252087636
+      ],
+      "hi": [
+        62.50097703575169,
+        62.500505634794145,
+        62.50100496856458,
+        62.50098631779949,
+        62.5,
+        62.5,
+        62.501055654083274,
+        62.5,
+        62.49951262116238,
+        62.49950151936896
+      ],
+      "food_ids_head": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}

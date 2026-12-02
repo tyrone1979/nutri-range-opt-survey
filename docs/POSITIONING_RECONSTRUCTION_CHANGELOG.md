@@ -2,7 +2,7 @@
 # Benchmark methodology → Systematic review + empirical analysis
 
 Date: 2026-09-09  
-Manuscript: `manuscript/nutriopt_bench.tex` (PDF ~17 pp.)
+Manuscript: `manuscript/sparse_interval_subset.tex` (PDF ~17 pp.)
 
 ## Mapping (old → new)
 

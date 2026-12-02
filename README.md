@@ -4,11 +4,11 @@ Empirical **benchmark** for **range-constrained food assembly (RCFA)**: binary s
 
 Nutrition data instantiate the combinatorial regime. This repository reports **optimization metrics only** (feasible hit rate / FHR, Friedman tests, Kendall τ)—**not** clinical nutrition outcomes.
 
-The current primary suite uses a **corrected decoder/initializer** (duplicate slots collapsed; random subsets respect cardinality without replacement) and a six-solver core. An empirical manuscript draft targeting *Swarm and Evolutionary Computation* lives on the full project mirror; this public GitHub tree focuses on code and result artifacts.
+The current primary suite uses a **corrected decoder/initializer** (duplicate slots collapsed; random subsets respect cardinality without replacement) and a six-solver core. The SWEVO manuscript is `manuscript/swevo/`. Formula-selection, SHAP, and transfer code is archived in `backup/formula_plan_20261126/`. An earlier TEVC draft is in `backup/other_manuscripts/tevc/`.
 
 ## Authors
 
-**Lei Zhao**, **Ling Kang**\*, **Xinning Liu**, **Li Han**, **Quan Guo**\*, **Fujin Huang**
+**Lei Zhao**, **Xinning Liu**, **Li Han**, **Yao Wu**, **Fujin Huang**, **Ling Kang**\*, **Quan Guo**\*
 
 1. Neusoft Research Institution, Dalian Neusoft University of Information, Dalian, China  
 2. Dalian Scientific Test and Control Technology Institute, Dalian, China  

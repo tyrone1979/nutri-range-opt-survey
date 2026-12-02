@@ -1,0 +1,1579 @@
+{
+  "created_at": "2026-11-23T23:27:47.889142+00:00",
+  "git_head": "be4b7b207ce5780adfd3813a9ebb562bc8f71858",
+  "reps": 30,
+  "evals": 100000,
+  "pop_size": 500,
+  "instances": [
+    {
+      "name": "multi_inverted_n80_b20_s0",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.0625,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "specialist": 20,
+          "sigma_T": 0.0625,
+          "w_over_C": 0.125,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_not_inverted_n80_b20_s0",
+      "case": "multi_not_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.25,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "specialist": 20,
+          "sigma_T": 0.25,
+          "w_over_C": 0.125,
+          "inverted": false
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": null,
+        "final_hit_opt": null,
+        "note": "observe only; one-row certificate fails (not inverted)"
+      }
+    },
+    {
+      "name": "multi_inverted_n90_b18_s100",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.05555555555555555,
+      "b": 18,
+      "w": 10.0,
+      "C": 90,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "specialist": 18,
+          "sigma_T": 0.055555555555557135,
+          "w_over_C": 0.1111111111111111,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n60_b22_s200",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.08333333333333333,
+      "b": 22,
+      "w": 10.0,
+      "C": 60,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "specialist": 22,
+          "sigma_T": 0.08333333333333215,
+          "w_over_C": 0.16666666666666666,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n70_b15_s300",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.07142857142857142,
+      "b": 15,
+      "w": 10.0,
+      "C": 70,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "specialist": 15,
+          "sigma_T": 0.07142857142857117,
+          "w_over_C": 0.14285714285714285,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n80_b20_s1",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.0625,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "specialist": 20,
+          "sigma_T": 0.0625,
+          "w_over_C": 0.125,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_not_inverted_n80_b20_s1",
+      "case": "multi_not_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.25,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "specialist": 20,
+          "sigma_T": 0.25,
+          "w_over_C": 0.125,
+          "inverted": false
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": null,
+        "final_hit_opt": null,
+        "note": "observe only; one-row certificate fails (not inverted)"
+      }
+    },
+    {
+      "name": "multi_inverted_n90_b18_s101",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.05555555555555555,
+      "b": 18,
+      "w": 10.0,
+      "C": 90,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "specialist": 18,
+          "sigma_T": 0.055555555555557135,
+          "w_over_C": 0.1111111111111111,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n60_b22_s201",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.08333333333333333,
+      "b": 22,
+      "w": 10.0,
+      "C": 60,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "specialist": 22,
+          "sigma_T": 0.08333333333333215,
+          "w_over_C": 0.16666666666666666,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n70_b15_s301",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.07142857142857142,
+      "b": 15,
+      "w": 10.0,
+      "C": 70,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "specialist": 15,
+          "sigma_T": 0.07142857142857117,
+          "w_over_C": 0.14285714285714285,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n80_b20_s2",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.0625,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "specialist": 20,
+          "sigma_T": 0.0625,
+          "w_over_C": 0.125,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_not_inverted_n80_b20_s2",
+      "case": "multi_not_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.25,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "specialist": 20,
+          "sigma_T": 0.25,
+          "w_over_C": 0.125,
+          "inverted": false
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": null,
+        "final_hit_opt": null,
+        "note": "observe only; one-row certificate fails (not inverted)"
+      }
+    },
+    {
+      "name": "multi_inverted_n90_b18_s102",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.05555555555555555,
+      "b": 18,
+      "w": 10.0,
+      "C": 90,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "specialist": 18,
+          "sigma_T": 0.055555555555557135,
+          "w_over_C": 0.1111111111111111,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n60_b22_s202",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.08333333333333333,
+      "b": 22,
+      "w": 10.0,
+      "C": 60,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "specialist": 22,
+          "sigma_T": 0.08333333333333215,
+          "w_over_C": 0.16666666666666666,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n70_b15_s302",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.07142857142857142,
+      "b": 15,
+      "w": 10.0,
+      "C": 70,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "specialist": 15,
+          "sigma_T": 0.07142857142857117,
+          "w_over_C": 0.14285714285714285,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n80_b20_s3",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.0625,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "specialist": 20,
+          "sigma_T": 0.0625,
+          "w_over_C": 0.125,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_not_inverted_n80_b20_s3",
+      "case": "multi_not_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.25,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "specialist": 20,
+          "sigma_T": 0.25,
+          "w_over_C": 0.125,
+          "inverted": false
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": null,
+        "final_hit_opt": null,
+        "note": "observe only; one-row certificate fails (not inverted)"
+      }
+    },
+    {
+      "name": "multi_inverted_n90_b18_s103",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.05555555555555555,
+      "b": 18,
+      "w": 10.0,
+      "C": 90,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "specialist": 18,
+          "sigma_T": 0.055555555555557135,
+          "w_over_C": 0.1111111111111111,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n60_b22_s203",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.08333333333333333,
+      "b": 22,
+      "w": 10.0,
+      "C": 60,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "specialist": 22,
+          "sigma_T": 0.08333333333333215,
+          "w_over_C": 0.16666666666666666,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n70_b15_s303",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.07142857142857142,
+      "b": 15,
+      "w": 10.0,
+      "C": 70,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "specialist": 15,
+          "sigma_T": 0.07142857142857117,
+          "w_over_C": 0.14285714285714285,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n80_b20_s4",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.0625,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "specialist": 20,
+          "sigma_T": 0.0625,
+          "w_over_C": 0.125,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_not_inverted_n80_b20_s4",
+      "case": "multi_not_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.25,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "specialist": 20,
+          "sigma_T": 0.25,
+          "w_over_C": 0.125,
+          "inverted": false
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": null,
+        "final_hit_opt": null,
+        "note": "observe only; one-row certificate fails (not inverted)"
+      }
+    },
+    {
+      "name": "multi_inverted_n90_b18_s104",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.05555555555555555,
+      "b": 18,
+      "w": 10.0,
+      "C": 90,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "specialist": 18,
+          "sigma_T": 0.055555555555557135,
+          "w_over_C": 0.1111111111111111,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n60_b22_s204",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.08333333333333333,
+      "b": 22,
+      "w": 10.0,
+      "C": 60,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "specialist": 22,
+          "sigma_T": 0.08333333333333215,
+          "w_over_C": 0.16666666666666666,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    },
+    {
+      "name": "multi_inverted_n70_b15_s304",
+      "case": "multi_inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.07142857142857142,
+      "b": 15,
+      "w": 10.0,
+      "C": 70,
+      "predict": {
+        "certificate": {
+          "S": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "specialist": 15,
+          "sigma_T": 0.07142857142857117,
+          "w_over_C": 0.14285714285714285,
+          "inverted": true
+        },
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "final_hit_opt": [
+          "MA"
+        ],
+        "final_violation_opt": [
+          "MA"
+        ],
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "observe_only": [
+          "RandomRepair",
+          "Greedy"
+        ],
+        "note": "multi-nutrient Theorem: RR/Greedy not named"
+      }
+    }
+  ]
+}

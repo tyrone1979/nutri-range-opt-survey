@@ -110,7 +110,7 @@ def run_algorithm(name, fs: FoodSpace, target: Target, budget: RunBudget, seed: 
         cls = {"BMOEA": BMOEA, "ACMO-Diet": ACMODiet, "MA": MemeticAlgorithm}[name]
         return cls(mat, meal_tags, all_valid, max_cat).run(ta, col_idx, **kwargs)[0]
 
-    if name in ("NSGA2", "RVEA", "CTAEA", "SPEA2", "NSGA3", "MOEAD"):
+    if name in ("NSGA2", "RVEA", "CTAEA", "SPEA2", "NSGA3", "MOEAD", "AGEMOEA", "SMSEMOA"):
         from baseline_algorithms import run_pymoo_algorithm
         return run_pymoo_algorithm(
             name, mat, ta, col_idx, meal_tags, all_valid, max_cat,

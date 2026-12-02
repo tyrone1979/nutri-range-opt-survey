@@ -1,0 +1,25 @@
+source,cell,metric,optimal,value
+e2_sparsity_full,nhanes_sample f=0.5,success_rate,MA,0.4583333333333333
+e2_sparsity_full,nhanes_sample f=0.5,evals_to_first_feasible,RandomRepair,20409.758620689656
+e2_sparsity_full,nhanes_sample f=0.5,best_fitness,MA,0.06682007752242498
+e2_sparsity_full,nhanes_sample f=1.0,success_rate,MA,0.9916666666666667
+e2_sparsity_full,nhanes_sample f=1.0,evals_to_first_feasible,RandomRepair,12633.08888888889
+e2_sparsity_full,nhanes_sample f=1.0,best_fitness,NSGA2,0.11486865004378372
+e2_sparsity_full,nhanes_sample f=1.5,success_rate,MA|NSGA2|RandomRepair,1.0
+e2_sparsity_full,nhanes_sample f=1.5,evals_to_first_feasible,RandomRepair,1751.4833333333333
+e2_sparsity_full,nhanes_sample f=1.5,best_fitness,NSGA2,0.12365502717799123
+dstar_proof,spotify_zero,success_rate,ACMO-Diet|AGEMOEA|BMOEA|CTAEA|Greedy|MA|MOEAD|NSGA2|NSGA3|RVEA|Random|RandomRepair|SMSEMOA|SPEA2,1.0
+dstar_proof,spotify_zero,evals_to_first_feasible,RandomRepair,2.0
+dstar_proof,spotify_zero,best_fitness,未记录,nan
+dstar_proof,spotify_finite,success_rate,ACMO-Diet|AGEMOEA|BMOEA|CTAEA|Greedy|MA|MOEAD|NSGA2|NSGA3|RVEA|Random|RandomRepair|SMSEMOA|SPEA2,1.0
+dstar_proof,spotify_finite,evals_to_first_feasible,RandomRepair,3.1
+dstar_proof,spotify_finite,best_fitness,未记录,nan
+dstar_proof,spotify_infinite,success_rate,ACMO-Diet|AGEMOEA|NSGA2|NSGA3|RVEA|RandomRepair|SMSEMOA,1.0
+dstar_proof,spotify_infinite,evals_to_first_feasible,RVEA,522.2
+dstar_proof,spotify_infinite,best_fitness,未记录,nan
+dstar_proof,spotify_empty,success_rate,ACMO-Diet|AGEMOEA|BMOEA|CTAEA|Greedy|MA|MOEAD|NSGA2|NSGA3|RVEA|Random|RandomRepair|SMSEMOA|SPEA2,0.0
+dstar_proof,spotify_empty,evals_to_first_feasible,无定义,nan
+dstar_proof,spotify_empty,best_fitness,未记录,nan
+dstar_proof,mkp_window70,success_rate,ACMO-Diet|BMOEA|Greedy|MA|Random|RandomRepair,1.0
+dstar_proof,mkp_window70,evals_to_first_feasible,RandomRepair,5.6
+dstar_proof,mkp_window70,best_fitness,未记录,nan

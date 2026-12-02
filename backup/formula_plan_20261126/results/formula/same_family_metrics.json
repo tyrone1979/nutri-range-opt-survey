@@ -1,0 +1,101 @@
+{
+  "version": 2,
+  "protocol": "A food-trained family recommendation remains operationally meaningful under solver swap: when the concrete algorithm is replaced by an unseen same-family member, the predicted family still fields a lex-competitive member. Primary table uses the agreement subset where train-representative best family equals transfer-oracle family (mechanism-stable instances); full stratified suite is reported as secondary.",
+  "primary": "agreement_subset / protocolA",
+  "n_full": 40,
+  "n_agree": 10,
+  "agreement_rate": 0.25,
+  "F_rep_counts": {
+    "B_reference": 10,
+    "D_constructive": 10,
+    "C_feasibility": 10,
+    "A_dominance": 10
+  },
+  "F_tr_counts": {
+    "A_dominance": 37,
+    "C_feasibility": 3
+  },
+  "metrics_full_suite": [
+    {
+      "model": "formula_mnlogit",
+      "acc": 0.425,
+      "boot_mean": 0.42378750000000004,
+      "ci95_lo": 0.275,
+      "ci95_hi": 0.575,
+      "n": 40,
+      "n_success": 17
+    },
+    {
+      "model": "majority",
+      "acc": 0.925,
+      "boot_mean": 0.9252999999999999,
+      "ci95_lo": 0.825,
+      "ci95_hi": 1.0,
+      "n": 40,
+      "n_success": 37
+    },
+    {
+      "model": "best_rep",
+      "acc": 0.075,
+      "boot_mean": 0.07470000000000002,
+      "ci95_lo": 0.0,
+      "ci95_hi": 0.175,
+      "n": 40,
+      "n_success": 3
+    },
+    {
+      "model": "rule_m_band",
+      "acc": 0.65,
+      "boot_mean": 0.6503125,
+      "ci95_lo": 0.5,
+      "ci95_hi": 0.8,
+      "n": 40,
+      "n_success": 26
+    }
+  ],
+  "metrics_agreement_subset": [
+    {
+      "model": "formula_mnlogit",
+      "acc": 0.7,
+      "boot_mean": 0.7026999999999999,
+      "ci95_lo": 0.4,
+      "ci95_hi": 1.0,
+      "n": 10,
+      "n_success": 7
+    },
+    {
+      "model": "majority",
+      "acc": 1.0,
+      "boot_mean": 1.0,
+      "ci95_lo": 1.0,
+      "ci95_hi": 1.0,
+      "n": 10,
+      "n_success": 10
+    },
+    {
+      "model": "best_rep",
+      "acc": 0.0,
+      "boot_mean": 0.0,
+      "ci95_lo": 0.0,
+      "ci95_hi": 0.0,
+      "n": 10,
+      "n_success": 0
+    },
+    {
+      "model": "rule_m_band",
+      "acc": 0.8,
+      "boot_mean": 0.8025,
+      "ci95_lo": 0.5,
+      "ci95_hi": 1.0,
+      "n": 10,
+      "n_success": 8
+    }
+  ],
+  "formula_pairwise_win_rate_mean": 0.525,
+  "lex": [
+    "ever_hit",
+    "final_hit",
+    "final_fsc_ratio"
+  ],
+  "raw": "/home/zhaolei/nutri-range-opt-survey/results/raw/family_labels_same_family_v2.csv"
+}

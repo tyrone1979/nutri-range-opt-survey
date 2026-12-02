@@ -1,0 +1,41 @@
+{
+  "window": "2021-01..2025-12",
+  "n_rows": 2136,
+  "columns": [
+    "mean_return",
+    "vol",
+    "beta_mkt",
+    "beta_smb",
+    "beta_hml",
+    "sector_10",
+    "sector_28",
+    "sector_35",
+    "sector_36",
+    "sector_38",
+    "sector_49",
+    "sector_60",
+    "sector_63",
+    "sector_67",
+    "sector_73",
+    "sector_Other"
+  ],
+  "n_sectors": 11,
+  "sectors": [
+    "10",
+    "28",
+    "35",
+    "36",
+    "38",
+    "49",
+    "60",
+    "63",
+    "67",
+    "73",
+    "Other"
+  ],
+  "min_months": 48,
+  "source": [
+    "nasdaq_screener"
+  ],
+  "note": "Current listings. Survivorship is present. Industry columns are SEC SIC major groups collapsed to eleven. Constraints are linear sums only."
+}

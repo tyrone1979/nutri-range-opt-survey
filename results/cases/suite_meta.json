@@ -1,0 +1,1772 @@
+[
+  {
+    "name": "empty_equal_n40_s0",
+    "case": "empty_equal",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "seed": 0,
+    "predict": {
+      "ever_hit_opt": "all_zero",
+      "final_hit_opt": "all_zero",
+      "first_hit": "undefined",
+      "final_fsc": "all_zero"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      31.0
+    ],
+    "hi": [
+      40.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "empty_unequal_n40_s0",
+    "case": "empty_unequal",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "seed": 0,
+    "predict": {
+      "ever_hit_opt": "all_zero",
+      "final_hit_opt": "all_zero",
+      "first_hit": "undefined",
+      "final_fsc": "all_zero"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      61.0
+    ],
+    "hi": [
+      70.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "short_equal_n40_f16_s0",
+    "case": "short_equal_gain",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "step_bound": 20,
+    "seed": 0,
+    "predict": {
+      "first_hit_opt": [
+        "RandomRepair"
+      ],
+      "final_hit_opt": [
+        "RandomRepair"
+      ],
+      "final_violation_opt": "final_hitters",
+      "note": "unique first-hit only if RR count < other first-batch sizes"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      16.0
+    ],
+    "hi": [
+      30.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "long_equal_n40_f28_s0",
+    "case": "long_equal_gain",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "step_bound": 20,
+    "seed": 0,
+    "predict": {
+      "note": "observe only; walk longer than step bound"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      28.0
+    ],
+    "hi": [
+      30.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n80_b20_s0",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.0625,
+    "b": 20,
+    "w": 10.0,
+    "C": 80,
+    "step_bound": 20,
+    "seed": 0,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 10,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      80,
+      1
+    ],
+    "lo": [
+      0.3125
+    ],
+    "hi": [
+      1.25
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "not_inverted_n80_b20_s0",
+    "case": "not_inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.25,
+    "b": 20,
+    "w": 10.0,
+    "C": 80,
+    "step_bound": 20,
+    "seed": 0,
+    "predict": {
+      "ever_hit_opt": null,
+      "final_hit_opt": null,
+      "note": "observe only; inversion hypothesis false"
+    },
+    "mat_shape": [
+      80,
+      1
+    ],
+    "lo": [
+      1.25
+    ],
+    "hi": [
+      5.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n90_b18_s100",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.05555555555555555,
+    "b": 18,
+    "w": 10.0,
+    "C": 90,
+    "step_bound": 20,
+    "seed": 100,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 12,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      90,
+      1
+    ],
+    "lo": [
+      0.2777777777777778
+    ],
+    "hi": [
+      1.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n60_b22_s200",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.08333333333333333,
+    "b": 22,
+    "w": 10.0,
+    "C": 60,
+    "step_bound": 20,
+    "seed": 200,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 8,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      60,
+      1
+    ],
+    "lo": [
+      0.41666666666666663
+    ],
+    "hi": [
+      1.8333333333333333
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "empty_equal_n40_s1",
+    "case": "empty_equal",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "seed": 1,
+    "predict": {
+      "ever_hit_opt": "all_zero",
+      "final_hit_opt": "all_zero",
+      "first_hit": "undefined",
+      "final_fsc": "all_zero"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      31.0
+    ],
+    "hi": [
+      40.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "empty_unequal_n40_s1",
+    "case": "empty_unequal",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "seed": 1,
+    "predict": {
+      "ever_hit_opt": "all_zero",
+      "final_hit_opt": "all_zero",
+      "first_hit": "undefined",
+      "final_fsc": "all_zero"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      61.0
+    ],
+    "hi": [
+      70.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "short_equal_n40_f16_s1",
+    "case": "short_equal_gain",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "step_bound": 20,
+    "seed": 1,
+    "predict": {
+      "first_hit_opt": [
+        "RandomRepair"
+      ],
+      "final_hit_opt": [
+        "RandomRepair"
+      ],
+      "final_violation_opt": "final_hitters",
+      "note": "unique first-hit only if RR count < other first-batch sizes"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      16.0
+    ],
+    "hi": [
+      30.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "long_equal_n40_f28_s1",
+    "case": "long_equal_gain",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "step_bound": 20,
+    "seed": 1,
+    "predict": {
+      "note": "observe only; walk longer than step bound"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      28.0
+    ],
+    "hi": [
+      30.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n80_b20_s1",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.0625,
+    "b": 20,
+    "w": 10.0,
+    "C": 80,
+    "step_bound": 20,
+    "seed": 1,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 10,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      80,
+      1
+    ],
+    "lo": [
+      0.3125
+    ],
+    "hi": [
+      1.25
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "not_inverted_n80_b20_s1",
+    "case": "not_inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.25,
+    "b": 20,
+    "w": 10.0,
+    "C": 80,
+    "step_bound": 20,
+    "seed": 1,
+    "predict": {
+      "ever_hit_opt": null,
+      "final_hit_opt": null,
+      "note": "observe only; inversion hypothesis false"
+    },
+    "mat_shape": [
+      80,
+      1
+    ],
+    "lo": [
+      1.25
+    ],
+    "hi": [
+      5.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n90_b18_s101",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.05555555555555555,
+    "b": 18,
+    "w": 10.0,
+    "C": 90,
+    "step_bound": 20,
+    "seed": 101,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 12,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      90,
+      1
+    ],
+    "lo": [
+      0.2777777777777778
+    ],
+    "hi": [
+      1.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n60_b22_s201",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.08333333333333333,
+    "b": 22,
+    "w": 10.0,
+    "C": 60,
+    "step_bound": 20,
+    "seed": 201,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 8,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      60,
+      1
+    ],
+    "lo": [
+      0.41666666666666663
+    ],
+    "hi": [
+      1.8333333333333333
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "empty_equal_n40_s2",
+    "case": "empty_equal",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "seed": 2,
+    "predict": {
+      "ever_hit_opt": "all_zero",
+      "final_hit_opt": "all_zero",
+      "first_hit": "undefined",
+      "final_fsc": "all_zero"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      31.0
+    ],
+    "hi": [
+      40.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "empty_unequal_n40_s2",
+    "case": "empty_unequal",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "seed": 2,
+    "predict": {
+      "ever_hit_opt": "all_zero",
+      "final_hit_opt": "all_zero",
+      "first_hit": "undefined",
+      "final_fsc": "all_zero"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      61.0
+    ],
+    "hi": [
+      70.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "short_equal_n40_f16_s2",
+    "case": "short_equal_gain",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "step_bound": 20,
+    "seed": 2,
+    "predict": {
+      "first_hit_opt": [
+        "RandomRepair"
+      ],
+      "final_hit_opt": [
+        "RandomRepair"
+      ],
+      "final_violation_opt": "final_hitters",
+      "note": "unique first-hit only if RR count < other first-batch sizes"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      16.0
+    ],
+    "hi": [
+      30.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "long_equal_n40_f28_s2",
+    "case": "long_equal_gain",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "step_bound": 20,
+    "seed": 2,
+    "predict": {
+      "note": "observe only; walk longer than step bound"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      28.0
+    ],
+    "hi": [
+      30.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n80_b20_s2",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.0625,
+    "b": 20,
+    "w": 10.0,
+    "C": 80,
+    "step_bound": 20,
+    "seed": 2,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 10,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      80,
+      1
+    ],
+    "lo": [
+      0.3125
+    ],
+    "hi": [
+      1.25
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "not_inverted_n80_b20_s2",
+    "case": "not_inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.25,
+    "b": 20,
+    "w": 10.0,
+    "C": 80,
+    "step_bound": 20,
+    "seed": 2,
+    "predict": {
+      "ever_hit_opt": null,
+      "final_hit_opt": null,
+      "note": "observe only; inversion hypothesis false"
+    },
+    "mat_shape": [
+      80,
+      1
+    ],
+    "lo": [
+      1.25
+    ],
+    "hi": [
+      5.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n90_b18_s102",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.05555555555555555,
+    "b": 18,
+    "w": 10.0,
+    "C": 90,
+    "step_bound": 20,
+    "seed": 102,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 12,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      90,
+      1
+    ],
+    "lo": [
+      0.2777777777777778
+    ],
+    "hi": [
+      1.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n60_b22_s202",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.08333333333333333,
+    "b": 22,
+    "w": 10.0,
+    "C": 60,
+    "step_bound": 20,
+    "seed": 202,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 8,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      60,
+      1
+    ],
+    "lo": [
+      0.41666666666666663
+    ],
+    "hi": [
+      1.8333333333333333
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "empty_equal_n40_s3",
+    "case": "empty_equal",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "seed": 3,
+    "predict": {
+      "ever_hit_opt": "all_zero",
+      "final_hit_opt": "all_zero",
+      "first_hit": "undefined",
+      "final_fsc": "all_zero"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      31.0
+    ],
+    "hi": [
+      40.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "empty_unequal_n40_s3",
+    "case": "empty_unequal",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "seed": 3,
+    "predict": {
+      "ever_hit_opt": "all_zero",
+      "final_hit_opt": "all_zero",
+      "first_hit": "undefined",
+      "final_fsc": "all_zero"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      61.0
+    ],
+    "hi": [
+      70.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "short_equal_n40_f16_s3",
+    "case": "short_equal_gain",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "step_bound": 20,
+    "seed": 3,
+    "predict": {
+      "first_hit_opt": [
+        "RandomRepair"
+      ],
+      "final_hit_opt": [
+        "RandomRepair"
+      ],
+      "final_violation_opt": "final_hitters",
+      "note": "unique first-hit only if RR count < other first-batch sizes"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      16.0
+    ],
+    "hi": [
+      30.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "long_equal_n40_f28_s3",
+    "case": "long_equal_gain",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "step_bound": 20,
+    "seed": 3,
+    "predict": {
+      "note": "observe only; walk longer than step bound"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      28.0
+    ],
+    "hi": [
+      30.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n80_b20_s3",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.0625,
+    "b": 20,
+    "w": 10.0,
+    "C": 80,
+    "step_bound": 20,
+    "seed": 3,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 10,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      80,
+      1
+    ],
+    "lo": [
+      0.3125
+    ],
+    "hi": [
+      1.25
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "not_inverted_n80_b20_s3",
+    "case": "not_inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.25,
+    "b": 20,
+    "w": 10.0,
+    "C": 80,
+    "step_bound": 20,
+    "seed": 3,
+    "predict": {
+      "ever_hit_opt": null,
+      "final_hit_opt": null,
+      "note": "observe only; inversion hypothesis false"
+    },
+    "mat_shape": [
+      80,
+      1
+    ],
+    "lo": [
+      1.25
+    ],
+    "hi": [
+      5.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n90_b18_s103",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.05555555555555555,
+    "b": 18,
+    "w": 10.0,
+    "C": 90,
+    "step_bound": 20,
+    "seed": 103,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 12,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      90,
+      1
+    ],
+    "lo": [
+      0.2777777777777778
+    ],
+    "hi": [
+      1.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n60_b22_s203",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.08333333333333333,
+    "b": 22,
+    "w": 10.0,
+    "C": 60,
+    "step_bound": 20,
+    "seed": 203,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 8,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      60,
+      1
+    ],
+    "lo": [
+      0.41666666666666663
+    ],
+    "hi": [
+      1.8333333333333333
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "empty_equal_n40_s4",
+    "case": "empty_equal",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "seed": 4,
+    "predict": {
+      "ever_hit_opt": "all_zero",
+      "final_hit_opt": "all_zero",
+      "first_hit": "undefined",
+      "final_fsc": "all_zero"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      31.0
+    ],
+    "hi": [
+      40.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "empty_unequal_n40_s4",
+    "case": "empty_unequal",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "seed": 4,
+    "predict": {
+      "ever_hit_opt": "all_zero",
+      "final_hit_opt": "all_zero",
+      "first_hit": "undefined",
+      "final_fsc": "all_zero"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      61.0
+    ],
+    "hi": [
+      70.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "short_equal_n40_f16_s4",
+    "case": "short_equal_gain",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "step_bound": 20,
+    "seed": 4,
+    "predict": {
+      "first_hit_opt": [
+        "RandomRepair"
+      ],
+      "final_hit_opt": [
+        "RandomRepair"
+      ],
+      "final_violation_opt": "final_hitters",
+      "note": "unique first-hit only if RR count < other first-batch sizes"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      16.0
+    ],
+    "hi": [
+      30.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "long_equal_n40_f28_s4",
+    "case": "long_equal_gain",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "step_bound": 20,
+    "seed": 4,
+    "predict": {
+      "note": "observe only; walk longer than step bound"
+    },
+    "mat_shape": [
+      40,
+      1
+    ],
+    "lo": [
+      28.0
+    ],
+    "hi": [
+      30.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n80_b20_s4",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.0625,
+    "b": 20,
+    "w": 10.0,
+    "C": 80,
+    "step_bound": 20,
+    "seed": 4,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 10,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      80,
+      1
+    ],
+    "lo": [
+      0.3125
+    ],
+    "hi": [
+      1.25
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "not_inverted_n80_b20_s4",
+    "case": "not_inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.25,
+    "b": 20,
+    "w": 10.0,
+    "C": 80,
+    "step_bound": 20,
+    "seed": 4,
+    "predict": {
+      "ever_hit_opt": null,
+      "final_hit_opt": null,
+      "note": "observe only; inversion hypothesis false"
+    },
+    "mat_shape": [
+      80,
+      1
+    ],
+    "lo": [
+      1.25
+    ],
+    "hi": [
+      5.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n90_b18_s104",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.05555555555555555,
+    "b": 18,
+    "w": 10.0,
+    "C": 90,
+    "step_bound": 20,
+    "seed": 104,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 12,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      90,
+      1
+    ],
+    "lo": [
+      0.2777777777777778
+    ],
+    "hi": [
+      1.0
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "inverted_n60_b22_s204",
+    "case": "inverted",
+    "kmin": 5,
+    "kmax": 30,
+    "has_meal_constraint": false,
+    "eps": 0.08333333333333333,
+    "b": 22,
+    "w": 10.0,
+    "C": 60,
+    "step_bound": 20,
+    "seed": 204,
+    "predict": {
+      "ever_hit_opt": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+      "final_hit_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_opt": [
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "final_violation_value": 0.0,
+      "excluded_from_final": [
+        "NSGA2",
+        "RVEA"
+      ],
+      "algorithms": [
+        "NSGA2",
+        "RVEA",
+        "MA",
+        "RandomRepair",
+        "Greedy"
+      ],
+      "prob_ever_hit_lb": 1.0,
+      "prob_rvea_hyp_lb": 1.0,
+      "a": 8,
+      "K": 26,
+      "P": 500
+    },
+    "mat_shape": [
+      60,
+      1
+    ],
+    "lo": [
+      0.41666666666666663
+    ],
+    "hi": [
+      1.8333333333333333
+    ],
+    "food_ids_head": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+]

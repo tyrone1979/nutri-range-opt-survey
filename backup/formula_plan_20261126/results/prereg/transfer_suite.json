@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-11-26T02:00:00Z",
+  "status": "preregistered",
+  "note": "Cross-domain transfer for formula selector. Instances reuse compact npz from prior case suite; label with four train representatives under lex (ever, final, -FFG); R=30; formula/features adapted per domain box.",
+  "reps": 30,
+  "eval_budget": 100000,
+  "algorithms": ["NSGA2", "RVEA", "MA", "RandomRepair"],
+  "lex": ["ever_hit", "final_hit", "neg_FFG_evals"],
+  "max_instances_per_domain": 30,
+  "domains": [
+    {
+      "id": "spotify",
+      "npz": "results/transfer/spotify_transfer_band_compact80.npz",
+      "source_backup": "backup/pre_formula_plan_20261124/results/cases_transfer/spotify_transfer_band_compact80.npz",
+      "kmin": 5,
+      "kmax": 30,
+      "has_meal": false
+    },
+    {
+      "id": "fleet",
+      "npz": "results/transfer/fleet_transfer_band_compact80.npz",
+      "source_backup": "backup/pre_formula_plan_20261124/results/cases_transfer/fleet_transfer_band_compact80.npz",
+      "kmin": 5,
+      "kmax": 30,
+      "has_meal": false
+    },
+    {
+      "id": "knapsack",
+      "npz": "results/transfer/knapsack_transfer_window_compact80.npz",
+      "source_backup": "backup/pre_formula_plan_20261124/results/cases_transfer/knapsack_transfer_window_compact80.npz",
+      "kmin": 5,
+      "kmax": 30,
+      "has_meal": false
+    }
+  ],
+  "metric": "Per domain: formula (food-trained) predicts family; Acc vs domain lex labels; report separately from food holdout / same-family."
+}

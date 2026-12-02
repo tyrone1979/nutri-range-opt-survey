@@ -1,7 +1,7 @@
 # Final Pre-Submission Revision Audit
 
 Date: 2026-09-09  
-Manuscript: `manuscript/nutriopt_bench.tex` (PDF ~14 pp.)
+Manuscript: `manuscript/sparse_interval_subset.tex` (PDF ~14 pp.)
 
 ## Identity (stable)
 
@@ -12,7 +12,7 @@ Not: benchmark methodology / new algorithm / leaderboard / SOTA paper.
 ## A. Terminology
 
 - `systematic review` → `structured review` / `problem-driven structured review` (except “less systematic / systematically categorized”)
-- NutriOpt-Bench: **once** (Intro reproducibility alias)
+- NutriOpt-Bench: **removed** (no named benchmark alias; only “unified empirical setting”)
 - No fairness / fair-budget / computational contract / hardness grammar / benchmark methodology
 - “leaderboard” only as negation
 - Algorithm language: relatively strong / comparatively weaker (not winner/best)
@@ -84,6 +84,6 @@ All PRIMARY numbers preserved (E1–E5, τ, budget, calibration, seeds, 100k).
 
 ## Remaining minor risks
 
-1. Name NutriOpt-Bench still appears once (intentional).  
+1. Named benchmark branding removed from manuscript filename and Intro.  
 2. Table V still shows numeric ranks (needed for concordance; disclaimers present).  
 3. Review is structured/problem-driven, not PRISMA—correctly disclosed.

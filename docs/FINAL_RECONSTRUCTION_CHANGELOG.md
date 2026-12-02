@@ -1,7 +1,7 @@
 # FINAL RECONSTRUCTION CHANGELOG (TEVC)
 
 Date: 2026-09-09  
-Manuscript: `manuscript/nutriopt_bench.tex` → `manuscript/nutriopt_bench.pdf` (≈15 pp.)
+Manuscript: `manuscript/sparse_interval_subset.tex` → `manuscript/sparse_interval_subset.pdf` (≈15 pp.)
 
 ---
 

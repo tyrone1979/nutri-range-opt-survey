@@ -1,0 +1,2096 @@
+{
+  "created_at": "2026-11-24T02:25:33.056597+00:00",
+  "normalization": {
+    "main_path": "band",
+    "mean_rule": "X,L,U /= column mean of X; mean<=0 -> 1",
+    "band_rule": "X,L,U /= max(U-L, column mean, eps)",
+    "note": "theory: band \u03c3 + r-row \u03c3(T)<r\u00b7w/C; mean/raw controls",
+    "r_max": 10,
+    "w": 10.0,
+    "C": 50,
+    "w_over_C": 0.2,
+    "kmin": 5,
+    "kmax": 30,
+    "tries_per_target": 100
+  },
+  "n_targets": 60,
+  "raw_counts": {
+    "inversion": 20,
+    "no_feasible_sampled": 31,
+    "feasible_no_inversion": 9
+  },
+  "raw_rates": {
+    "inversion": 0.3333333333333333,
+    "no_feasible_sampled": 0.5166666666666667,
+    "feasible_no_inversion": 0.15
+  },
+  "mean_normalized_counts": {
+    "inversion": 31,
+    "feasible_no_inversion": 8,
+    "no_feasible_sampled": 21
+  },
+  "mean_normalized_rates": {
+    "inversion": 0.5166666666666667,
+    "feasible_no_inversion": 0.13333333333333333,
+    "no_feasible_sampled": 0.35
+  },
+  "band_normalized_counts": {
+    "inversion": 21,
+    "feasible_no_inversion": 18,
+    "no_feasible_sampled": 21
+  },
+  "band_normalized_rates": {
+    "inversion": 0.35,
+    "feasible_no_inversion": 0.3,
+    "no_feasible_sampled": 0.35
+  },
+  "rows": [
+    {
+      "idx": 0,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.02000052109360695,
+        "r": 10,
+        "threshold": 2.0,
+        "w_over_C": 0.2,
+        "|S|": 6,
+        "specialists": [
+          4909,
+          873,
+          1400,
+          903,
+          2771,
+          1062,
+          700,
+          4219,
+          3780,
+          3821
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.021256129282217096,
+        "r": 4,
+        "threshold": 0.8,
+        "w_over_C": 0.2,
+        "|S|": 16,
+        "specialists": [
+          1062,
+          3164,
+          1400,
+          3232
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.005555568366414798,
+        "r": 2,
+        "threshold": 0.4,
+        "w_over_C": 0.2,
+        "|S|": 7,
+        "specialists": [
+          996,
+          1059
+        ]
+      }
+    },
+    {
+      "idx": 1,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "feasible_no_inversion"
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 2,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "feasible_no_inversion"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.002626846680912287,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 7,
+        "specialists": [
+          11351
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 3,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 4,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "folic_acid",
+        "vitamin_b12",
+        "vitamin_c",
+        "potassium",
+        "iron",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0020999859118537856,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 9,
+        "specialists": [
+          4234
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 5,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 6,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.1300000548362732,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 9,
+        "specialists": [
+          1475
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.02099932950662975,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 10,
+        "specialists": [
+          878
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 7,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.09000014513731003,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 10,
+        "specialists": [
+          4525
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.08294777136838505,
+        "r": 6,
+        "threshold": 1.2000000000000002,
+        "w_over_C": 0.2,
+        "|S|": 23,
+        "specialists": [
+          4528,
+          3990,
+          2274,
+          280,
+          1840,
+          1800
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0030555685775148778,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 13,
+        "specialists": [
+          2860
+        ]
+      }
+    },
+    {
+      "idx": 8,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "folic_acid",
+        "vitamin_b12",
+        "vitamin_c",
+        "iron"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.03674908401078536,
+        "r": 6,
+        "threshold": 1.2000000000000002,
+        "w_over_C": 0.2,
+        "|S|": 14,
+        "specialists": [
+          3809,
+          3402,
+          4613,
+          1016,
+          2760,
+          3990
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.002599990367889271,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 10,
+        "specialists": [
+          4467
+        ]
+      }
+    },
+    {
+      "idx": 9,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.03999989852309227,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 16,
+        "specialists": [
+          16366
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.00607318001038859,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 13,
+        "specialists": [
+          10740
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 10,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 11,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "feasible_no_inversion"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.002626846680911843,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 13,
+        "specialists": [
+          19232
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 12,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.039999693632125854,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 15,
+        "specialists": [
+          4955
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.050398563546067976,
+        "r": 2,
+        "threshold": 0.4,
+        "w_over_C": 0.2,
+        "|S|": 9,
+        "specialists": [
+          4673,
+          4792
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 13,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 14,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.05999972112476826,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 13,
+        "specialists": [
+          3727
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.005253693361825018,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 11,
+        "specialists": [
+          7155
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0007999753952026012,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 9,
+        "specialists": [
+          17154
+        ]
+      }
+    },
+    {
+      "idx": 15,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "fiber",
+        "saturated_fat",
+        "cholesterol"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 1.4800011981278658,
+        "r": 8,
+        "threshold": 1.6,
+        "w_over_C": 0.2,
+        "|S|": 18,
+        "specialists": [
+          3875,
+          114,
+          3990,
+          3023,
+          4328,
+          1051,
+          2175,
+          4982
+        ]
+      },
+      "mean_normalized": {
+        "kind": "feasible_no_inversion"
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 16,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.04000675678253174,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          4650
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0790054127958939,
+        "r": 6,
+        "threshold": 1.2000000000000002,
+        "w_over_C": 0.2,
+        "|S|": 9,
+        "specialists": [
+          2938,
+          4688,
+          399,
+          2860,
+          3651,
+          4866
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 17,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 18,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 1.0,
+        "r": 6,
+        "threshold": 1.2000000000000002,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          3630,
+          4219,
+          870,
+          495,
+          2688,
+          1286
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.13319301756067858,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 14,
+        "specialists": [
+          375
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0006666666666665932,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 12,
+        "specialists": [
+          2630
+        ]
+      }
+    },
+    {
+      "idx": 19,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.017849598429947378,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 7,
+        "specialists": [
+          4280
+        ]
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 20,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.07000008970499039,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 16,
+        "specialists": [
+          1623
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.005249985705956917,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 13,
+        "specialists": [
+          4467
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.007749972492456569,
+        "r": 4,
+        "threshold": 0.8,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          1795,
+          2128,
+          4707,
+          2039
+        ]
+      }
+    },
+    {
+      "idx": 21,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 22,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.028895313490036934,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          127
+        ]
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 23,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 24,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.21999943256378174,
+        "r": 2,
+        "threshold": 0.4,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          4280,
+          2675
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.016799564990392035,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 10,
+        "specialists": [
+          4909
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 25,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.08405909378920029,
+        "r": 5,
+        "threshold": 1.0,
+        "w_over_C": 0.2,
+        "|S|": 11,
+        "specialists": [
+          1343,
+          1974,
+          3853,
+          1097,
+          3771
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 26,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.12000009417533875,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 10,
+        "specialists": [
+          2699
+        ]
+      },
+      "mean_normalized": {
+        "kind": "feasible_no_inversion"
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 27,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 28,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 1.0,
+        "r": 6,
+        "threshold": 1.2000000000000002,
+        "w_over_C": 0.2,
+        "|S|": 6,
+        "specialists": [
+          4012,
+          4219,
+          870,
+          495,
+          2688,
+          1286
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.002626846680912731,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 7,
+        "specialists": [
+          2143
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0033333333333334103,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 9,
+        "specialists": [
+          2551
+        ]
+      }
+    },
+    {
+      "idx": 29,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "feasible_no_inversion"
+      },
+      "mean_normalized": {
+        "kind": "feasible_no_inversion"
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 1.1000067078057548e-07,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 5,
+        "specialists": [
+          9689
+        ]
+      }
+    },
+    {
+      "idx": 30,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.4700014591217041,
+        "r": 3,
+        "threshold": 0.6000000000000001,
+        "w_over_C": 0.2,
+        "|S|": 14,
+        "specialists": [
+          3454,
+          2675,
+          4071
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.010754619801222276,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 7,
+        "specialists": [
+          493
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0024999999999999467,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 11,
+        "specialists": [
+          1110
+        ]
+      }
+    },
+    {
+      "idx": 31,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol"
+      ],
+      "raw": {
+        "kind": "feasible_no_inversion"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.040949010461540425,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 10,
+        "specialists": [
+          2678
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.002444459497928486,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 7,
+        "specialists": [
+          1608
+        ]
+      }
+    },
+    {
+      "idx": 32,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.010507386723650036,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 7,
+        "specialists": [
+          5381
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 33,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 34,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 9.040064515114825e-07,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 12,
+        "specialists": [
+          9437
+        ]
+      }
+    },
+    {
+      "idx": 35,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.039999742060899734,
+        "r": 6,
+        "threshold": 1.2000000000000002,
+        "w_over_C": 0.2,
+        "|S|": 6,
+        "specialists": [
+          2137,
+          1097,
+          654,
+          1123,
+          2082,
+          2506
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.013158453497273737,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 14,
+        "specialists": [
+          1623
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 1.0877847511636674e-08,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 13,
+        "specialists": [
+          4784
+        ]
+      }
+    },
+    {
+      "idx": 36,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "feasible_no_inversion"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.010507386723650036,
+        "r": 4,
+        "threshold": 0.8,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          17682,
+          6252,
+          202,
+          10777
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 37,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.25599976372905076,
+        "r": 2,
+        "threshold": 0.4,
+        "w_over_C": 0.2,
+        "|S|": 11,
+        "specialists": [
+          13106,
+          14243
+        ]
+      },
+      "mean_normalized": {
+        "kind": "feasible_no_inversion"
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0006666666666665932,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 10,
+        "specialists": [
+          12015
+        ]
+      }
+    },
+    {
+      "idx": 38,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 39,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "feasible_no_inversion"
+      },
+      "mean_normalized": {
+        "kind": "feasible_no_inversion"
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0033333333333334103,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 18,
+        "specialists": [
+          6071
+        ]
+      }
+    },
+    {
+      "idx": 40,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.009999293833971024,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 5,
+        "specialists": [
+          628
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.03152216017095055,
+        "r": 5,
+        "threshold": 1.0,
+        "w_over_C": 0.2,
+        "|S|": 10,
+        "specialists": [
+          100,
+          3765,
+          4763,
+          672,
+          3833
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0006250000000003197,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 15,
+        "specialists": [
+          4095
+        ]
+      }
+    },
+    {
+      "idx": 41,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 42,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "feasible_no_inversion"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.33886322183771433,
+        "r": 2,
+        "threshold": 0.4,
+        "w_over_C": 0.2,
+        "|S|": 9,
+        "specialists": [
+          4615,
+          4219
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.01200000000000001,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 17,
+        "specialists": [
+          1301
+        ]
+      }
+    },
+    {
+      "idx": 43,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "feasible_no_inversion"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.1315851420578582,
+        "r": 9,
+        "threshold": 1.8,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          4778,
+          1797,
+          904,
+          3784,
+          1060,
+          2504,
+          2662,
+          160,
+          3821
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 6.90004579172782e-08,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 18,
+        "specialists": [
+          2607
+        ]
+      }
+    },
+    {
+      "idx": 44,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "feasible_no_inversion"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 45,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 46,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 47,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.12000039406120777,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          649
+        ]
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.0039999953988525405,
+        "r": 4,
+        "threshold": 0.8,
+        "w_over_C": 0.2,
+        "|S|": 15,
+        "specialists": [
+          3448,
+          4067,
+          3441,
+          4700
+        ]
+      }
+    },
+    {
+      "idx": 48,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.03704280184233255,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 10,
+        "specialists": [
+          2550
+        ]
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 49,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "feasible_no_inversion"
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 50,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 51,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.6499995440244675,
+        "r": 4,
+        "threshold": 0.8,
+        "w_over_C": 0.2,
+        "|S|": 6,
+        "specialists": [
+          781,
+          4456,
+          4219,
+          495
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.005253693361825018,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          2143
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.002777788374158874,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 11,
+        "specialists": [
+          1623
+        ]
+      }
+    },
+    {
+      "idx": 52,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 53,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "folic_acid",
+        "vitamin_b12",
+        "vitamin_c",
+        "vitamin_d",
+        "calcium",
+        "potassium",
+        "iron",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 54,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.002626846680912287,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          4976
+        ]
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    },
+    {
+      "idx": 55,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "feasible_no_inversion"
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.005253693361824574,
+        "r": 10,
+        "threshold": 2.0,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          2470,
+          3025,
+          3344,
+          2964,
+          160,
+          3844,
+          3133,
+          2418,
+          2544,
+          2965
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.002666666666666817,
+        "r": 1,
+        "threshold": 0.2,
+        "w_over_C": 0.2,
+        "|S|": 8,
+        "specialists": [
+          2551
+        ]
+      }
+    },
+    {
+      "idx": 56,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 57,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol"
+      ],
+      "raw": {
+        "kind": "inversion",
+        "sigma_T": 0.4299999251961708,
+        "r": 3,
+        "threshold": 0.6000000000000001,
+        "w_over_C": 0.2,
+        "|S|": 10,
+        "specialists": [
+          3202,
+          3271,
+          1454
+        ]
+      },
+      "mean_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.002024408482500295,
+        "r": 8,
+        "threshold": 1.6,
+        "w_over_C": 0.2,
+        "|S|": 19,
+        "specialists": [
+          3689,
+          3844,
+          2688,
+          4234,
+          2255,
+          1286,
+          3462,
+          4039
+        ]
+      },
+      "band_normalized": {
+        "kind": "inversion",
+        "sigma_T": 0.017222233840988643,
+        "r": 6,
+        "threshold": 1.2000000000000002,
+        "w_over_C": 0.2,
+        "|S|": 11,
+        "specialists": [
+          3311,
+          1105,
+          3125,
+          2378,
+          1232,
+          1116
+        ]
+      }
+    },
+    {
+      "idx": 58,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "fiber",
+        "saturated_fat",
+        "cholesterol",
+        "folic_acid",
+        "vitamin_b12",
+        "vitamin_c",
+        "iron",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "no_feasible_sampled"
+      }
+    },
+    {
+      "idx": 59,
+      "nutrients": [
+        "calorie",
+        "protein",
+        "carb",
+        "sugar",
+        "saturated_fat",
+        "cholesterol",
+        "potassium",
+        "sodium"
+      ],
+      "raw": {
+        "kind": "no_feasible_sampled"
+      },
+      "mean_normalized": {
+        "kind": "no_feasible_sampled"
+      },
+      "band_normalized": {
+        "kind": "feasible_no_inversion"
+      }
+    }
+  ],
+  "kpi_band": {
+    "feasible_rate": 0.65,
+    "empty_rate": 0.0,
+    "unresolved_rate": 0.35,
+    "inversion_given_feasible": 0.5384615384615384,
+    "gates_ok": false
+  },
+  "kpi_raw": {
+    "feasible_rate": 0.48333333333333334,
+    "empty_rate": 0.0,
+    "unresolved_rate": 0.5166666666666667,
+    "inversion_given_feasible": 0.6896551724137931,
+    "gates_ok": false
+  },
+  "kpi_mean": {
+    "feasible_rate": 0.65,
+    "empty_rate": 0.0,
+    "unresolved_rate": 0.35,
+    "inversion_given_feasible": 0.7948717948717948,
+    "gates_ok": false
+  }
+}

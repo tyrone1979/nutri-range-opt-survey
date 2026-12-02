@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-11-24T03:01:00Z",
+  "revised_at": "2026-11-26T05:40:00Z",
+  "status": "preregistered",
+  "version": 2,
+  "note": "v2: train representatives aligned to empirical same-family winners under B1 lex. Old reps demoted to transfer members.",
+  "families": [
+    {
+      "id": "A_dominance",
+      "name": "Pareto / indicator front",
+      "train_representative": "SMSEMOA",
+      "same_family_transfer": ["SPEA2", "NSGA2"],
+      "same_family_note": "No NSGA3/AGEMOEA in experiments. SMSEMOA is train rep because it dominated v1 transfer oracle."
+    },
+    {
+      "id": "B_reference",
+      "name": "Reference / decomposition",
+      "train_representative": "MOEAD",
+      "same_family_transfer": ["RVEA"]
+    },
+    {
+      "id": "C_feasibility",
+      "name": "Feasibility-biased / memetic",
+      "train_representative": "CTAEA",
+      "same_family_transfer": ["MA"],
+      "paper_only_no_experiment": ["BMOEA", "ACMO-Diet"]
+    },
+    {
+      "id": "D_constructive",
+      "name": "Non-evolutionary constructive",
+      "train_representative": "Greedy",
+      "same_family_transfer": ["RandomRepair"],
+      "same_family_note": "Greedy is train rep; RandomRepair is transfer only."
+    }
+  ],
+  "label_protocol": {
+    "primary": "best_family_by_lexicographic_ever_then_final_then_fsc_ratio",
+    "metrics": ["ever_hit", "final_hit", "final_fsc_ratio"],
+    "metrics_recorded_not_in_lex": ["final_fsc", "FFG_evals"],
+    "eval_budget": 100000
+  },
+  "submission_gates": {
+    "G1_holdout_pp_over_best_baseline": 10,
+    "G2_same_family_beat_majority_and_rule": true,
+    "G3_transfer_domains_beat_majority": "at_least_2_of_3"
+  },
+  "shap_note": "SHAP on tree model over same features; main text formula remains GLM/sparse linear when possible."
+}

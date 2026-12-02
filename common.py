@@ -102,7 +102,21 @@ def prefilter(matrix, target_array, col_idx):
     return np.where(valid)[0]
 
 
-def evaluate_batch(population, matrix, target_array, col_idx, meal_tags, max_categories, has_meal_constraint=True):
+def evaluate_batch(
+    population,
+    matrix,
+    target_array,
+    col_idx,
+    meal_tags,
+    max_categories,
+    has_meal_constraint=True,
+    min_foods=None,
+    max_foods=None,
+):
+    if min_foods is None:
+        min_foods = MIN_FOODS
+    if max_foods is None:
+        max_foods = MAX_FOODS
     pop_size = len(population)
     scores = np.zeros(pop_size, dtype=np.float32)
     feasibles = np.zeros(pop_size, dtype=bool)
@@ -114,7 +128,7 @@ def evaluate_batch(population, matrix, target_array, col_idx, meal_tags, max_cat
         ind = population[i]
         n_foods = len(ind)
         n_foods_arr[i] = n_foods
-        if n_foods < MIN_FOODS or n_foods > MAX_FOODS:
+        if n_foods < min_foods or n_foods > max_foods:
             continue
 
         total = matrix[ind][:, col_idx].sum(axis=0)
@@ -155,6 +169,84 @@ def evaluate_batch(population, matrix, target_array, col_idx, meal_tags, max_cat
         contrib_diversities[i] = contrib_div
 
     return scores, feasibles, diversities, n_foods_arr, contrib_diversities
+
+
+def population_objectives(
+    population,
+    matrix,
+    target_array,
+    col_idx,
+    meal_tags,
+    max_categories,
+    has_meal_constraint=True,
+    min_foods=None,
+    max_foods=None,
+):
+    """Nutrient violation and the two objectives used by ``DietProblem``.
+
+    ``f1`` is the nutrient penalty plus the category-diversity penalty.
+    ``f2`` is the negative meal coverage, or ``-3`` when the meal constraint
+    is off. A cardinality outside the window is the sentinel ``(1e6, 0)``
+    and does not receive a nutrient violation.
+    """
+    if min_foods is None:
+        min_foods = MIN_FOODS
+    if max_foods is None:
+        max_foods = MAX_FOODS
+    n = len(population)
+    objectives = np.zeros((n, 2), dtype=np.float64)
+    violation = np.full(n, np.nan, dtype=np.float64)
+    feasible = np.zeros(n, dtype=bool)
+    col_idx = np.asarray(col_idx)
+    bounds = np.asarray(target_array, dtype=np.float64)
+    lo, hi = bounds[:, 0], bounds[:, 1]
+    for i, ind in enumerate(population):
+        ind = np.asarray(ind, dtype=np.int64)
+        ind = ind[ind >= 0]
+        if ind.size == 0:
+            objectives[i, 0] = 1e6
+            continue
+        ind = np.unique(ind)
+        if len(ind) < min_foods or len(ind) > max_foods:
+            objectives[i, 0] = 1e6
+            continue
+        total = matrix[ind][:, col_idx].sum(axis=0)
+        slack = float((np.maximum(0.0, lo - total) + np.maximum(0.0, total - hi)).sum())
+        violation[i] = slack
+        categories = {get_food_category(int(fid)) for fid in ind}
+        diversity_score = len(categories) / max_categories if max_categories > 0 else 0.0
+        diversity_penalty = float((1.0 - diversity_score) * DIVERSITY_WEIGHT)
+        objectives[i, 0] = slack + diversity_penalty
+        if has_meal_constraint:
+            meals = meal_tags[ind]
+            meal_coverage = int(np.any(meals == 0)) + int(np.any(meals == 1)) + int(np.any(meals == 2))
+            meal_ok = meal_coverage == 3
+        else:
+            meal_coverage = 3
+            meal_ok = True
+        objectives[i, 1] = -float(meal_coverage)
+        feasible[i] = slack < 1e-6 and meal_ok
+    finite = violation[np.isfinite(violation)]
+    best_violation = float(finite.min()) if finite.size else float("nan")
+    return {
+        "objectives": objectives,
+        "nutrient_violation": violation,
+        "feasible_mask": feasible,
+        "best_violation": best_violation,
+        "final_fsc": int(feasible.sum()),
+    }
+
+
+def save_front(path, objectives, nutrient_violation, feasible_mask):
+    """Write one run's final objective matrix."""
+    import os
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    np.savez_compressed(
+        path,
+        F=np.asarray(objectives, dtype=np.float64),
+        violation=np.asarray(nutrient_violation, dtype=np.float64),
+        feasible=np.asarray(feasible_mask, dtype=bool),
+    )
 
 
 def random_individual(

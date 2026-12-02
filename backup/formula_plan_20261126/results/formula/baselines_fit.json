@@ -1,0 +1,45 @@
+{
+  "majority": "A_dominance",
+  "best_rep": "C_feasibility",
+  "rule_m_band": {
+    "cv_acc": 0.45375,
+    "m_star": 8,
+    "t_star": 9.473277211303502,
+    "u_star": 495136.69792282395
+  },
+  "fam_means": [
+    {
+      "family": "A_dominance",
+      "ever": 0.83125,
+      "final": 0.83125,
+      "fsc_ratio": 0.7453789999999999,
+      "fsc": 372.68950000000007
+    },
+    {
+      "family": "B_reference",
+      "ever": 0.6892499999999999,
+      "final": 0.65125,
+      "fsc_ratio": 0.65125,
+      "fsc": 0.65125
+    },
+    {
+      "family": "C_feasibility",
+      "ever": 0.9314999999999999,
+      "final": 0.9314999999999999,
+      "fsc_ratio": 0.087029,
+      "fsc": 43.5145
+    },
+    {
+      "family": "D_constructive",
+      "ever": 0.7832499999999999,
+      "final": 0.7832499999999999,
+      "fsc_ratio": 0.19512500000000002,
+      "fsc": 97.5625
+    }
+  ],
+  "lex": [
+    "ever_hit",
+    "final_hit",
+    "final_fsc_ratio"
+  ]
+}

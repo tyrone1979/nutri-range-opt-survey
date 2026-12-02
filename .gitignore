@@ -16,3 +16,6 @@ manuscript/**/*.log
 manuscript/**/*.out
 manuscript/**/*.toc
 manuscript/**/*.abs
+*.fdb_latexmk
+*.fls
+backup/other_manuscripts/journal_research/

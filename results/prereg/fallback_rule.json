@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-11-24T02:53:00Z",
+  "status": "preregistered_before_14x30",
+  "purpose": "Name one of 14 solvers when empty/short/r-row-inversion certificates do not fire. Not a theorem; accuracy measured separately on fallback cells.",
+  "certificate_first": [
+    "empty -> all solvers ever=final=0 (no single name; report as empty cell)",
+    "equal-gain short walk -> RandomRepair for first-hit when lemma applies",
+    "r-row inversion (band sigma) -> ever may include NSGA2/NSGA3/SPEA2/AGEMOEA/SMSEMOA/RVEA; final includes MA and excludes those six; RR/Greedy not named on multi-nutrient"
+  ],
+  "fallback_priority": [
+    {
+      "when": "has_meal_constraint == true",
+      "name": "MA",
+      "reason": "open case: meal makes f2 vary; MA archives feasible elite"
+    },
+    {
+      "when": "empty certificate false AND no feasible witness in selector budget",
+      "name": "MA",
+      "reason": "unresolved feasibility: prefer elite archive over front discard"
+    },
+    {
+      "when": "feasible witness exists AND no r-row inversion certificate",
+      "name": "MA",
+      "reason": "non-inverted multi-nutrient: final-hit preference for MA among proved retainers; front solvers not excluded by theorem"
+    },
+    {
+      "when": "single nutrient AND equal-gain short walk within repair_cap",
+      "name": "RandomRepair",
+      "reason": "lemma short / single-col special case"
+    },
+    {
+      "when": "default",
+      "name": "MA",
+      "reason": "catch-all preregistered name among 14"
+    }
+  ],
+  "notes": [
+    "Prevalence of certificates uses smoke n=60 rates; no full-corpus slow search.",
+    "Selector checks certificates on the suite instance only (cheap), then fallback.",
+    "14-algorithm x 30 verification is the main empirical cost."
+  ]
+}

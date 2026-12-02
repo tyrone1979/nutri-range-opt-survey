@@ -1,0 +1,91 @@
+{
+  "created_at": "2026-11-26T02:55:24.356739+00:00",
+  "status": "preregistered",
+  "version": 2,
+  "seed": 45,
+  "n": 40,
+  "source": "holdout_eval_labeled stratified by train-rep best_family under B1 lex (ever/final/fsc_ratio)",
+  "algorithms": [
+    "SPEA2",
+    "SMSEMOA",
+    "MOEAD",
+    "CTAEA",
+    "Greedy"
+  ],
+  "algo_to_family": {
+    "SPEA2": "A_dominance",
+    "SMSEMOA": "A_dominance",
+    "MOEAD": "B_reference",
+    "CTAEA": "C_feasibility",
+    "Greedy": "D_constructive"
+  },
+  "reps": 30,
+  "eval_budget": 100000,
+  "lex": [
+    "ever_hit",
+    "final_hit",
+    "final_fsc_ratio"
+  ],
+  "metric": "see same_family_protocol.json v2",
+  "quotas": {
+    "A_dominance": 10,
+    "B_reference": 10,
+    "C_feasibility": 10,
+    "D_constructive": 10
+  },
+  "holdout_label_counts": {
+    "A_dominance": 89,
+    "C_feasibility": 74,
+    "D_constructive": 23,
+    "B_reference": 14
+  },
+  "suite_label_counts": {
+    "B_reference": 10,
+    "D_constructive": 10,
+    "C_feasibility": 10,
+    "A_dominance": 10
+  },
+  "idxs": [
+    127,
+    313,
+    402,
+    433,
+    442,
+    528,
+    555,
+    623,
+    656,
+    745,
+    811,
+    1232,
+    1247,
+    1352,
+    1798,
+    1811,
+    1815,
+    2125,
+    2214,
+    2239,
+    2259,
+    2310,
+    2399,
+    2434,
+    2483,
+    2496,
+    2703,
+    2709,
+    2865,
+    2873,
+    2989,
+    3039,
+    3102,
+    3243,
+    3355,
+    3452,
+    3539,
+    3660,
+    3727,
+    4018
+  ],
+  "out_csv": "results/raw/family_labels_same_family_v2.csv"
+}

@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-11-24T03:14:00Z",
+  "status": "preregistered",
+  "note": "All features computable before any solver run. Frozen for formula + SHAP.",
+  "features": [
+    {"name": "m", "desc": "number of nutrient columns in the target box"},
+    {"name": "band_mean", "desc": "mean_j (U_j - L_j) on raw units"},
+    {"name": "band_min", "desc": "min_j (U_j - L_j)"},
+    {"name": "rel_lo_mean", "desc": "mean_j L_j / max(mu_j, eps) using full-matrix column means"},
+    {"name": "rel_hi_mean", "desc": "mean_j U_j / max(mu_j, eps)"},
+    {"name": "rel_band_mean", "desc": "mean_j (U_j-L_j) / max(mu_j, eps)"},
+    {"name": "log_box_vol_proxy", "desc": "sum_j log(max(U_j-L_j, eps) / max(mu_j, eps))"},
+    {"name": "log_N", "desc": "log(number of food rows)"},
+    {"name": "k_width", "desc": "k_max - k_min (default 25 for [5,30])"},
+    {"name": "has_meal", "desc": "1 if meal constraint on, else 0"},
+    {"name": "sigma_p50", "desc": "median sigma of 200 random legal subsets (seeded); band-scaled optional flag"},
+    {"name": "sigma_p10", "desc": "10th percentile of those sigmas"},
+    {"name": "frac_zero_lo", "desc": "fraction of nutrients with L_j <= 0"}
+  ],
+  "sigma_probe": {
+    "n_samples": 200,
+    "seed": 42,
+    "kmin": 5,
+    "kmax": 30,
+    "scale": "band"
+  },
+  "forbidden": [
+    "any statistic from solver trajectories",
+    "features fit or selected using holdout/transfer labels"
+  ]
+}

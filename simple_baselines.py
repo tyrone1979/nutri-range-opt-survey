@@ -8,6 +8,7 @@ from common import (
     evaluate_batch,
     compute_max_categories,
     random_individual,
+    population_objectives,
     MEAL_COVERAGE_WEIGHT,
     DIVERSITY_WEIGHT,
 )
@@ -44,9 +45,11 @@ def _pack_result(ffg, ffg_evals, fhr, fsc, best_fit, n_evals, diversity, n_foods
 
 
 def _finalize(population, matrix, target_array, col_idx, meal_tags, max_categories,
-              has_meal_constraint, ffg, ffg_evals, n_evals, max_gen):
+              has_meal_constraint, ffg, ffg_evals, n_evals, max_gen,
+              min_foods=None, max_foods=None):
     scores, feas, divs, nfoods, contribs = evaluate_batch(
-        population, matrix, target_array, col_idx, meal_tags, max_categories, has_meal_constraint
+        population, matrix, target_array, col_idx, meal_tags, max_categories,
+        has_meal_constraint, min_foods, max_foods,
     )
     if feas.sum() > 0:
         diversity = float(divs[feas].mean())
@@ -54,10 +57,25 @@ def _finalize(population, matrix, target_array, col_idx, meal_tags, max_categori
         contrib = float(contribs[feas].mean())
     else:
         diversity = n_foods = contrib = 0.0
-    return _pack_result(
+    packed = _pack_result(
         ffg, ffg_evals, 1.0 if feas.any() else 0.0, int(feas.sum()),
         float(scores.max()) if len(scores) else 0.0, n_evals, diversity, n_foods, contrib, max_gen
     )
+    front = population_objectives(
+        population, matrix, target_array, col_idx, meal_tags, max_categories,
+        has_meal_constraint, min_foods, max_foods,
+    )
+    packed["best_violation"] = front["best_violation"]
+    packed["final_fsc"] = front["final_fsc"]
+    packed["objectives"] = front["objectives"]
+    packed["nutrient_violation"] = front["nutrient_violation"]
+    packed["feasible_mask"] = front["feasible_mask"]
+    measured = max(len(population), 1)
+    packed["measured_pop"] = int(len(population))
+    packed["final_fsc_ratio"] = float(front["final_fsc"]) / float(measured)
+    packed["final_hit"] = float(front["final_fsc"] > 0)
+    packed["ever_hit"] = float((ffg is not None) or packed["final_hit"] > 0)
+    return packed
 
 
 def _rand_ind(all_valid_idx, meal_tags, min_foods, max_foods, has_meal_constraint):
@@ -90,7 +108,8 @@ class RandomSearch:
                 for _ in range(min(pop_size, max_evaluations - n_evals))
             ]
             scores, feas, _, _, _ = evaluate_batch(
-                batch, matrix, target_array, col_idx, meal_tags, max_categories, has_meal_constraint
+                batch, matrix, target_array, col_idx, meal_tags, max_categories,
+                has_meal_constraint, min_foods, max_foods,
             )
             n_evals += len(batch)
             if feas.any() and ffg is None:
@@ -98,7 +117,8 @@ class RandomSearch:
             # keep best pop_size by score
             combined = best_pop + batch
             cs, cf, _, _, _ = evaluate_batch(
-                combined, matrix, target_array, col_idx, meal_tags, max_categories, has_meal_constraint
+                combined, matrix, target_array, col_idx, meal_tags, max_categories,
+                has_meal_constraint, min_foods, max_foods,
             )
             order = np.argsort(-cs)[:pop_size]
             best_pop = [combined[i] for i in order]
@@ -107,7 +127,8 @@ class RandomSearch:
         if not best_pop:
             best_pop = batch
         return [_finalize(best_pop, matrix, target_array, col_idx, meal_tags, max_categories,
-                          has_meal_constraint, ffg, ffg_evals, n_evals, gen)]
+                          has_meal_constraint, ffg, ffg_evals, n_evals, gen,
+                          min_foods, max_foods)]
 
 
 class GreedyConstruct:
@@ -167,7 +188,8 @@ class GreedyConstruct:
 
             population.append(ind)
             scores, feas, _, _, _ = evaluate_batch(
-                [ind], matrix, target_array, col_idx, meal_tags, max_categories, has_meal_constraint
+                [ind], matrix, target_array, col_idx, meal_tags, max_categories,
+                has_meal_constraint, min_foods, max_foods,
             )
             if feas.any() and ffg is None:
                 ffg, ffg_evals = gen, n_evals
@@ -177,7 +199,8 @@ class GreedyConstruct:
             n_evals += 1
 
         return [_finalize(population[:pop_size], matrix, target_array, col_idx, meal_tags, max_categories,
-                          has_meal_constraint, ffg, ffg_evals, n_evals, gen)]
+                          has_meal_constraint, ffg, ffg_evals, n_evals, gen,
+                          min_foods, max_foods)]
 
 
 class RandomRepair:
@@ -203,7 +226,8 @@ class RandomRepair:
         ffg = ffg_evals = None
         n_evals = 0
         gen = 0
-        max_repair_steps = 20
+        max_repair_steps = int(kwargs.get("max_repair_steps", 20))
+        start_k = kwargs.get("start_k")
 
         def _archive(ind, score, is_feas):
             if len(best_pop) < pop_size:
@@ -219,7 +243,10 @@ class RandomRepair:
 
         while n_evals < max_evaluations and gen < n_generations:
             gen += 1
-            ind = _rand_ind(all_valid_idx, meal_tags, min_foods, max_foods, has_meal_constraint)
+            if start_k is None:
+                ind = _rand_ind(all_valid_idx, meal_tags, min_foods, max_foods, has_meal_constraint)
+            else:
+                ind = np.random.choice(all_valid_idx, size=int(start_k), replace=False).astype(np.int32)
             for _ in range(max_repair_steps):
                 if n_evals >= max_evaluations:
                     break
@@ -248,7 +275,8 @@ class RandomRepair:
                 break
 
             scores, feas, _, _, _ = evaluate_batch(
-                [ind], matrix, target_array, col_idx, meal_tags, max_categories, has_meal_constraint
+                [ind], matrix, target_array, col_idx, meal_tags, max_categories,
+                has_meal_constraint, min_foods, max_foods,
             )
             n_evals += 1
             if feas.any() and ffg is None:
@@ -262,4 +290,5 @@ class RandomRepair:
             best_pop = [_rand_ind(all_valid_idx, meal_tags, min_foods, max_foods, has_meal_constraint)]
 
         return [_finalize(best_pop[:pop_size], matrix, target_array, col_idx, meal_tags, max_categories,
-                          has_meal_constraint, ffg, ffg_evals, n_evals, gen)]
+                          has_meal_constraint, ffg, ffg_evals, n_evals, gen,
+                          min_foods, max_foods)]

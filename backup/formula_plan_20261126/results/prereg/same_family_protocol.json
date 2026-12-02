@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-11-26T02:53:00Z",
+  "status": "preregistered",
+  "version": 2,
+  "revision": "Rebuild suite + claim after B1; v1 suite collapsed to A under transfer lex and made majority degenerate.",
+  "claim": "A food-trained family recommendation remains operationally meaningful under solver swap: when the concrete algorithm is replaced by an unseen same-family member, the predicted family still fields a lex-competitive member. Primary table uses the agreement subset where train-representative best family equals transfer-oracle family (mechanism-stable instances); full stratified suite is reported as secondary.",
+  "suite": "results/prereg/same_family_pool.json",
+  "lex": ["ever_hit", "final_hit", "final_fsc_ratio"],
+  "algo_to_family": {
+    "SPEA2": "A_dominance",
+    "SMSEMOA": "A_dominance",
+    "MOEAD": "B_reference",
+    "CTAEA": "C_feasibility",
+    "Greedy": "D_constructive"
+  },
+  "suite_construction": [
+    "Draw N=40 holdout_eval instances stratified by train-representative best_family under current lex (B1).",
+    "Target quotas: as equal as possible across A/B/C/D given holdout label support (seed=45).",
+    "Do NOT stratify by transfer-oracle labels (those are outcomes)."
+  ],
+  "metrics": {
+    "primary": {
+      "id": "protocolA_on_agreement_subset",
+      "rule": "Let F_rep be best family among train representatives (from holdout labels). Let S be lex-best transfer-algo set; F_tr = family of S (C-tiebreak). Agreement subset = {instances: F_rep == F_tr}. On that subset, success iff predicted family has a member in S. Report Acc + bootstrap CI vs majority/best_rep/rule_m_band."
+    },
+    "secondary": [
+      {
+        "id": "protocolA_full_suite",
+        "rule": "Same success rule on all N suite instances."
+      },
+      {
+        "id": "rep_transfer_agreement_rate",
+        "rule": "P(F_rep == F_tr) on the suite; descriptive mechanism stability."
+      },
+      {
+        "id": "pairwise_member_win_rate",
+        "rule": "For predicted F, take best member of F by lex; average fraction of other families whose best member it weakly dominates."
+      }
+    ]
+  },
+  "baselines": "majority / best_rep / rule_m_band fitted on train_fit only; evaluated under the same success rules.",
+  "forbidden": [
+    "Do not rebuild the suite by stratifying on transfer-oracle labels.",
+    "Do not use v1 Acc (global 5-algo label Acc without agreement filter) as the primary claim."
+  ]
+}

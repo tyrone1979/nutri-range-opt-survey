@@ -1,0 +1,129 @@
+{
+  "lex": [
+    "ever_hit",
+    "final_hit",
+    "final_fsc_ratio"
+  ],
+  "lex_note": "B1: third key is final_fsc_ratio (not raw fsc, not FFG)",
+  "train_n": 800,
+  "holdout_n": 200,
+  "train_label_counts": {
+    "A_dominance": 333,
+    "B_reference": 244,
+    "C_feasibility": 207,
+    "D_constructive": 16
+  },
+  "holdout_label_counts": {
+    "A_dominance": 89,
+    "C_feasibility": 74,
+    "D_constructive": 23,
+    "B_reference": 14
+  },
+  "dropped_features": [
+    "log_N",
+    "k_width",
+    "has_meal"
+  ],
+  "active_features": [
+    "m",
+    "band_mean",
+    "band_min",
+    "rel_lo_mean",
+    "rel_hi_mean",
+    "rel_band_mean",
+    "log_box_vol_proxy",
+    "sigma_p50",
+    "sigma_p10",
+    "frac_zero_lo"
+  ],
+  "best_C": 1.0,
+  "cv_acc": 0.64625,
+  "holdout_metrics": [
+    {
+      "model": "formula_mnlogit",
+      "holdout_acc": 0.535,
+      "boot_mean": 0.5342625000000001,
+      "ci95_lo": 0.465,
+      "ci95_hi": 0.605,
+      "n": 200
+    },
+    {
+      "model": "majority",
+      "holdout_acc": 0.445,
+      "boot_mean": 0.4451625,
+      "ci95_lo": 0.375,
+      "ci95_hi": 0.515,
+      "n": 200
+    },
+    {
+      "model": "best_rep",
+      "holdout_acc": 0.37,
+      "boot_mean": 0.3698225,
+      "ci95_lo": 0.305,
+      "ci95_hi": 0.435,
+      "n": 200
+    },
+    {
+      "model": "rule_m_band",
+      "holdout_acc": 0.345,
+      "boot_mean": 0.3454475,
+      "ci95_lo": 0.28,
+      "ci95_hi": 0.41,
+      "n": 200
+    },
+    {
+      "model": "formula_mnlogit_train",
+      "holdout_acc": 0.66125,
+      "boot_mean": null,
+      "ci95_lo": null,
+      "ci95_hi": null,
+      "n": 800
+    }
+  ],
+  "baselines": {
+    "majority": "A_dominance",
+    "best_rep": "C_feasibility",
+    "rule_m_band": {
+      "cv_acc": 0.45375,
+      "m_star": 8,
+      "t_star": 9.473277211303502,
+      "u_star": 495136.69792282395
+    },
+    "fam_means": [
+      {
+        "family": "A_dominance",
+        "ever": 0.83125,
+        "final": 0.83125,
+        "fsc_ratio": 0.7453789999999999,
+        "fsc": 372.68950000000007
+      },
+      {
+        "family": "B_reference",
+        "ever": 0.6892499999999999,
+        "final": 0.65125,
+        "fsc_ratio": 0.65125,
+        "fsc": 0.65125
+      },
+      {
+        "family": "C_feasibility",
+        "ever": 0.9314999999999999,
+        "final": 0.9314999999999999,
+        "fsc_ratio": 0.087029,
+        "fsc": 43.5145
+      },
+      {
+        "family": "D_constructive",
+        "ever": 0.7832499999999999,
+        "final": 0.7832499999999999,
+        "fsc_ratio": 0.19512500000000002,
+        "fsc": 97.5625
+      }
+    ],
+    "lex": [
+      "ever_hit",
+      "final_hit",
+      "final_fsc_ratio"
+    ]
+  },
+  "unfavorable_note": null
+}

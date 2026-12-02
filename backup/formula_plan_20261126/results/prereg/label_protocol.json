@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-11-24T03:14:00Z",
+  "status": "preregistered",
+  "representatives": {
+    "A_dominance": "SMSEMOA",
+    "B_reference": "MOEAD",
+    "C_feasibility": "CTAEA",
+    "D_constructive": "Greedy"
+  },
+  "representatives_version": 2,
+  "representatives_note": "v2 swap: train reps = empirical same-family winners; old reps are transfer-only.",
+
+  "eval_budget": 100000,
+  "pop_size": 500,
+  "metrics_per_run": ["ever_hit", "final_hit", "final_fsc", "final_fsc_ratio", "FFG_evals"],
+  "aggregate": "mean over reps",
+  "primary_label": "best_family",
+  "lex_order": ["ever_hit", "final_hit", "final_fsc_ratio"],
+  "lex_sense": "maximize ever_hit, then final_hit, then mean(final_fsc_ratio)=final_fsc/pop_size",
+  "lex_revision": {
+    "at": "2026-11-26",
+    "change": "B1: after dropping raw final_fsc (pop-size bias) and FFG (favored RandomRepair vs same-family members), use final_fsc_ratio for the third key.",
+    "final_fsc_role": "use ratio only; raw final_fsc recorded",
+    "FFG_evals_role": "recorded; not in primary lex"
+  },
+  "tie_break": "After maximizing (ever_hit, final_hit, final_fsc_ratio), if still tied prefer C_feasibility else earliest in A < B < C < D",
+  "tie_break_formal": [
+    "Let each family score be (mean ever_hit, mean final_hit, mean final_fsc_ratio).",
+    "Let S be the set maximizing this lex tuple.",
+    "If |S|>1 and C_feasibility in S, label = C_feasibility.",
+    "Else label = earliest of A_dominance, B_reference, C_feasibility, D_constructive in S."
+  ],
+  "reps": {
+    "smoke": 3,
+    "train_fit": 5,
+    "holdout_main": 30,
+    "transfer_main": 30
+  },
+  "kmin": 5,
+  "kmax": 30,
+  "has_meal_default": false
+}

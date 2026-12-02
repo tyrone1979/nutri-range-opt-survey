@@ -19,6 +19,38 @@ def _safe_card_randint(min_foods: int, max_foods: int, n_pool: int) -> int:
     return int(np.random.randint(lo, hi + 1))
 
 
+def _attach_front(result, population, matrix, target_array, col_idx, meal_tags,
+                  max_categories, has_meal_constraint, min_foods, max_foods,
+                  ever_hit=None):
+    """Add final-population metrics and the two hit indicators.
+
+    ``ever_hit`` is 1 if any evaluated population contained a feasible subset.
+    ``final_hit`` is 1 if the returned population contains one. Legacy ``fhr``
+    is left unchanged by the caller. ``final_fsc_ratio`` is final_fsc divided
+    by the measured returned population size (needed for CTAEA, whose
+    population equals the number of reference directions).
+    """
+    front = population_objectives(
+        population, matrix, target_array, col_idx, meal_tags, max_categories,
+        has_meal_constraint, min_foods, max_foods,
+    )
+    result["best_violation"] = front["best_violation"]
+    result["final_fsc"] = front["final_fsc"]
+    result["objectives"] = front["objectives"]
+    result["nutrient_violation"] = front["nutrient_violation"]
+    result["feasible_mask"] = front["feasible_mask"]
+    measured = max(len(population), 1)
+    result["measured_pop"] = int(len(population))
+    result["final_fsc_ratio"] = float(front["final_fsc"]) / float(measured)
+    final_hit = float(front["final_fsc"] > 0)
+    result["final_hit"] = final_hit
+    if ever_hit is None:
+        result["ever_hit"] = final_hit
+    else:
+        result["ever_hit"] = float(bool(ever_hit) or final_hit > 0)
+    return result
+
+
 # ============================================================
 # 4. BMOEA (Baseline)
 # ============================================================
@@ -60,7 +92,8 @@ class BMOEA:
                 break
 
             scores, feasibles, _, n_foods_arr, contrib_diversities = evaluate_batch(
-                population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories, has_meal_constraint)
+                population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,
+                has_meal_constraint, min_foods, max_foods)
             n_evals += pop_size
 
             n_feas = feasibles.sum()
@@ -125,7 +158,8 @@ class BMOEA:
                         population[i] = np.unique(indices)
 
         final_scores, final_feasibles, final_diversities, final_n_foods, contrib_diversities = evaluate_batch(
-            population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories, has_meal_constraint)
+            population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,
+            has_meal_constraint, min_foods, max_foods)
 
         if final_feasibles.sum() > 0:
             avg_diversity = float(final_diversities[final_feasibles].mean())
@@ -136,7 +170,7 @@ class BMOEA:
             avg_n_foods = 0.0
             avg_contrib = 0.0
 
-        return [{
+        return [_attach_front({
             'ffg': ffg if ffg else n_generations + 1,
             'ffg_evals': ffg_evals if ffg_evals else n_evals,
             'fhr': 1.0 if np.any(final_feasibles) else 0.0,
@@ -146,7 +180,9 @@ class BMOEA:
             'diversity': avg_diversity,
             'avg_n_foods': avg_n_foods,
             'contrib': avg_contrib
-        }]
+        }, population, self.matrix, target_array, col_idx, self.meal_tags,
+           self.max_categories, has_meal_constraint, min_foods, max_foods,
+           ever_hit=feasible_found or bool(np.any(final_feasibles)))]
 
 
 # ============================================================
@@ -191,7 +227,8 @@ class ACMODiet:
                 break
 
             scores, feasibles, _, n_foods_arr, contrib_diversities = evaluate_batch(
-                population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,has_meal_constraint)
+                population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,
+                has_meal_constraint, min_foods, max_foods)
             n_evals += pop_size
 
             n_feas = feasibles.sum()
@@ -254,7 +291,8 @@ class ACMODiet:
             population = new_pop
 
         final_scores, final_feasibles, final_diversities, final_n_foods, contrib_diversities = evaluate_batch(
-            population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,has_meal_constraint)
+            population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,
+            has_meal_constraint, min_foods, max_foods)
 
         if final_feasibles.sum() > 0:
             avg_diversity = float(final_diversities[final_feasibles].mean())
@@ -265,7 +303,7 @@ class ACMODiet:
             avg_n_foods = 0.0
             avg_contrib = 0.0
 
-        return [{
+        return [_attach_front({
             'ffg': ffg if ffg else n_generations + 1,
             'ffg_evals': ffg_evals if ffg_evals else n_evals,
             'fhr': 1.0 if np.any(final_feasibles) else 0.0,
@@ -275,7 +313,9 @@ class ACMODiet:
             'diversity': avg_diversity,
             'avg_n_foods': avg_n_foods,
             'contrib': avg_contrib
-        }]
+        }, population, self.matrix, target_array, col_idx, self.meal_tags,
+           self.max_categories, has_meal_constraint, min_foods, max_foods,
+           ever_hit=(ffg is not None) or bool(np.any(final_feasibles)))]
 
 
 # ============================================================
@@ -321,7 +361,8 @@ class MemeticAlgorithm:
                 break
 
             scores, feasibles, diversities, n_foods_arr, contrib_diversities = evaluate_batch(
-                population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,has_meal_constraint)
+                population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,
+                has_meal_constraint, min_foods, max_foods)
             n_evals += pop_size
 
             n_feas = feasibles.sum()
@@ -350,7 +391,8 @@ class MemeticAlgorithm:
                     )
                     fit, _, feas, _, _ = evaluate_single(
                         improved, self.matrix, target_array, col_idx,
-                        self.meal_tags, self.max_categories,has_meal_constraint
+                        self.meal_tags, self.max_categories, has_meal_constraint,
+                        min_foods, max_foods,
                     )
                     n_evals += 1
                     if feas and fit > best_fitness:
@@ -450,13 +492,15 @@ class MemeticAlgorithm:
                         population[i] = np.unique(indices)
 
         final_scores, final_feasibles, final_diversities, final_n_foods, contrib_diversities = evaluate_batch(
-            population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,has_meal_constraint)
+            population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,
+            has_meal_constraint, min_foods, max_foods)
         n_evals += pop_size
 
         if final_feasibles.sum() == 0 and best_feasible is not None:
             population[0] = best_feasible
             final_scores, final_feasibles, final_diversities, final_n_foods, contrib_diversities = evaluate_batch(
-                population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,has_meal_constraint)
+                population, self.matrix, target_array, col_idx, self.meal_tags, self.max_categories,
+                has_meal_constraint, min_foods, max_foods)
         elif final_feasibles.sum() > 0:
             feas_indices = np.where(final_feasibles)[0]
             top_indices = feas_indices[np.argsort(final_scores[feas_indices])[-3:]]
@@ -467,7 +511,8 @@ class MemeticAlgorithm:
                 )
                 fit, _, feas, _, _ = evaluate_single(
                     improved, self.matrix, target_array, col_idx,
-                    self.meal_tags, self.max_categories,has_meal_constraint
+                    self.meal_tags, self.max_categories, has_meal_constraint,
+                    min_foods, max_foods,
                 )
                 n_evals += 1
                 if feas and fit > final_scores[idx]:
@@ -483,7 +528,7 @@ class MemeticAlgorithm:
             avg_n_foods = 0.0
             avg_contrib = 0.0
 
-        return [{
+        return [_attach_front({
             'ffg': ffg if ffg else n_generations + 1,
             'ffg_evals': ffg_evals if ffg_evals else n_evals,
             'fhr': 1.0 if np.any(final_feasibles) else 0.0,
@@ -493,7 +538,9 @@ class MemeticAlgorithm:
             'diversity': avg_diversity,
             'avg_n_foods': avg_n_foods,
             'contrib': avg_contrib
-        }]
+        }, population, self.matrix, target_array, col_idx, self.meal_tags,
+           self.max_categories, has_meal_constraint, min_foods, max_foods,
+           ever_hit=feasible_found or bool(np.any(final_feasibles)))]
 
     def _local_search(self, individual, target_array, col_idx, target_center,
                       all_valid_nutrients, max_iter=10, min_foods=None):
@@ -658,6 +705,10 @@ def run_pymoo_algorithm(algo_name, matrix, target_array, col_idx, meal_tags, all
         'ffg': n_generations + 1, 'ffg_evals': max_evals, 'fhr': 0.0, 'fsc': 0,
         'best_fitness': 0.0, 'n_evals': 0, 'diversity': 0.0,
         'avg_n_foods': 0.0, 'contrib': 0.0,
+        'best_violation': float('nan'), 'final_fsc': 0,
+        'ever_hit': 0.0, 'final_hit': 0.0, 'measured_pop': 0, 'final_fsc_ratio': 0.0,
+        'objectives': np.zeros((0, 2)), 'nutrient_violation': np.zeros(0),
+        'feasible_mask': np.zeros(0, dtype=bool),
     }
 
     if not PYMOO_AVAILABLE:
@@ -744,9 +795,11 @@ def run_pymoo_algorithm(algo_name, matrix, target_array, col_idx, meal_tags, all
                     indices = np.unique(
                         all_valid_idx[x[valid_mask].astype(int)]
                     )
-                    if len(indices) >= min_foods:
-                        f, _, fe, d, c = evaluate_single(indices, matrix, target_array, col_idx, meal_tags,
-                                                         max_categories,has_meal_constraint)
+                    if min_foods <= len(indices) <= max_foods:
+                        f, _, fe, d, c = evaluate_single(
+                            indices, matrix, target_array, col_idx, meal_tags,
+                            max_categories, has_meal_constraint, min_foods, max_foods,
+                        )
                         f = min(1.0, max(0.0, f))
                         if fe and f > best_fitness:
                             best_fitness = f
@@ -771,7 +824,13 @@ def run_pymoo_algorithm(algo_name, matrix, target_array, col_idx, meal_tags, all
             avg_n_foods = 0.0
             avg_contrib = 0.0
 
-        return {
+        decoded = []
+        if algorithm.pop is not None:
+            for ind in algorithm.pop:
+                x = np.asarray(ind.X)
+                valid_mask = x >= 0
+                decoded.append(np.unique(all_valid_idx[x[valid_mask].astype(int)]))
+        return _attach_front({
             'ffg': first_feasible_gen if first_feasible_gen else n_generations + 1,
             'ffg_evals': first_feasible_evals if first_feasible_evals else n_evals,
             'fhr': 1.0 if n_feas > 0 else 0.0,
@@ -781,16 +840,32 @@ def run_pymoo_algorithm(algo_name, matrix, target_array, col_idx, meal_tags, all
             'diversity': avg_diversity,
             'avg_n_foods': avg_n_foods,
             'contrib': avg_contrib
-        }
+        }, decoded, matrix, target_array, col_idx, meal_tags,
+           max_categories, has_meal_constraint, min_foods, max_foods,
+           ever_hit=(n_feas > 0))
 
     except Exception as e:
         print(f"      [pymoo {algo_name}] Error: {e}")
         return default_result
 
 
-def evaluate_single(individual, matrix, target_array, col_idx, meal_tags, max_categories, has_meal_constraint=True):
+def evaluate_single(
+    individual,
+    matrix,
+    target_array,
+    col_idx,
+    meal_tags,
+    max_categories,
+    has_meal_constraint=True,
+    min_foods=None,
+    max_foods=None,
+):
+    if min_foods is None:
+        min_foods = MIN_FOODS
+    if max_foods is None:
+        max_foods = MAX_FOODS
     n_foods = len(individual)
-    if n_foods < MIN_FOODS or n_foods > MAX_FOODS:
+    if n_foods < min_foods or n_foods > max_foods:
         return 0.0, None, False, 0.0, 0.0
 
     total = matrix[individual][:, col_idx].sum(axis=0)

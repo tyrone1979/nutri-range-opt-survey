@@ -1,0 +1,684 @@
+{
+  "created_at": "2026-11-23T09:31:51.423874+00:00",
+  "git_head": "be4b7b207ce5780adfd3813a9ebb562bc8f71858",
+  "reps": 30,
+  "evals": 100000,
+  "pop_size": 500,
+  "instances": [
+    {
+      "name": "inverted_n80_b20_s0",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.0625,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 10,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n90_b18_s100",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.05555555555555555,
+      "b": 18,
+      "w": 10.0,
+      "C": 90,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 12,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n60_b22_s200",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.08333333333333333,
+      "b": 22,
+      "w": 10.0,
+      "C": 60,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 8,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n80_b20_s1",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.0625,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 10,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n90_b18_s101",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.05555555555555555,
+      "b": 18,
+      "w": 10.0,
+      "C": 90,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 12,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n60_b22_s201",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.08333333333333333,
+      "b": 22,
+      "w": 10.0,
+      "C": 60,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 8,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n80_b20_s2",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.0625,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 10,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n90_b18_s102",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.05555555555555555,
+      "b": 18,
+      "w": 10.0,
+      "C": 90,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 12,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n60_b22_s202",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.08333333333333333,
+      "b": 22,
+      "w": 10.0,
+      "C": 60,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 8,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n80_b20_s3",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.0625,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 10,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n90_b18_s103",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.05555555555555555,
+      "b": 18,
+      "w": 10.0,
+      "C": 90,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 12,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n60_b22_s203",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.08333333333333333,
+      "b": 22,
+      "w": 10.0,
+      "C": 60,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 8,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n80_b20_s4",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.0625,
+      "b": 20,
+      "w": 10.0,
+      "C": 80,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 10,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n90_b18_s104",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.05555555555555555,
+      "b": 18,
+      "w": 10.0,
+      "C": 90,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 12,
+        "K": 26,
+        "P": 500
+      }
+    },
+    {
+      "name": "inverted_n60_b22_s204",
+      "case": "inverted",
+      "kmin": 5,
+      "kmax": 30,
+      "step_bound": 20,
+      "eps": 0.08333333333333333,
+      "b": 22,
+      "w": 10.0,
+      "C": 60,
+      "predict": {
+        "ever_hit_opt": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "ever_hit_note": "included when the run ever-hits; probability >= 1-(a/K)^P",
+        "final_hit_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_opt": [
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "final_violation_value": 0.0,
+        "excluded_from_final": [
+          "NSGA2",
+          "RVEA"
+        ],
+        "algorithms": [
+          "NSGA2",
+          "RVEA",
+          "MA",
+          "RandomRepair",
+          "Greedy"
+        ],
+        "prob_ever_hit_lb": 1.0,
+        "prob_rvea_hyp_lb": 1.0,
+        "a": 8,
+        "K": 26,
+        "P": 500
+      }
+    }
+  ]
+}

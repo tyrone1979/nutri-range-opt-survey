@@ -1,0 +1,72 @@
+{
+  "model": "xgboost_multiclass",
+  "label_set": [
+    "A_dominance",
+    "C_feasibility",
+    "D_constructive"
+  ],
+  "xgb_cv_acc": 0.8300000000000001,
+  "xgb_cv_std": 0.02417384950726715,
+  "xgb_train_acc": 0.92375,
+  "shap_ok": true,
+  "shap_error": null,
+  "top_perm": [
+    {
+      "feature": "rel_lo_mean",
+      "perm_importance_mean": 0.12262499999999998,
+      "perm_importance_std": 0.009167708274154446,
+      "xgb_feature_importance": 0.10199616104364395,
+      "gbdt_feature_importance": 0.17518836085342232
+    },
+    {
+      "feature": "sigma_p10",
+      "perm_importance_mean": 0.05249999999999997,
+      "perm_importance_std": 0.005700877125495684,
+      "xgb_feature_importance": 0.12284429371356964,
+      "gbdt_feature_importance": 0.24051337299301154
+    },
+    {
+      "feature": "log_box_vol_proxy",
+      "perm_importance_mean": 0.03456249999999997,
+      "perm_importance_std": 0.006352595434151316,
+      "xgb_feature_importance": 0.07457880675792694,
+      "gbdt_feature_importance": 0.07429430130376988
+    },
+    {
+      "feature": "sigma_p50",
+      "perm_importance_mean": 0.03243749999999996,
+      "perm_importance_std": 0.004881005915792373,
+      "xgb_feature_importance": 0.05831659957766533,
+      "gbdt_feature_importance": 0.09423049121658868
+    },
+    {
+      "feature": "band_mean",
+      "perm_importance_mean": 0.03043749999999996,
+      "perm_importance_std": 0.006546408843786038,
+      "xgb_feature_importance": 0.05610683932900429,
+      "gbdt_feature_importance": 0.05311737594001866
+    },
+    {
+      "feature": "band_min",
+      "perm_importance_mean": 0.029999999999999964,
+      "perm_importance_std": 0.00592927061281572,
+      "xgb_feature_importance": 0.09631507843732834,
+      "gbdt_feature_importance": 0.04508891827742226
+    },
+    {
+      "feature": "rel_band_mean",
+      "perm_importance_mean": 0.025437499999999957,
+      "perm_importance_std": 0.004262390027906886,
+      "xgb_feature_importance": 0.06345179677009583,
+      "gbdt_feature_importance": 0.07803049086088856
+    },
+    {
+      "feature": "m",
+      "perm_importance_mean": 0.02374999999999996,
+      "perm_importance_std": 0.004437059837324711,
+      "xgb_feature_importance": 0.29717230796813965,
+      "gbdt_feature_importance": 0.16891935883353415
+    }
+  ],
+  "note": "SHAP/XGB explanatory only; formula coefficients unchanged."
+}

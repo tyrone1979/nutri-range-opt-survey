@@ -1,0 +1,6 @@
+model,holdout_acc,boot_mean,ci95_lo,ci95_hi,n
+formula_mnlogit,0.535,0.5342625000000001,0.465,0.605,200
+majority,0.445,0.4451625,0.375,0.515,200
+best_rep,0.37,0.3698225,0.305,0.435,200
+rule_m_band,0.345,0.3454475,0.28,0.41,200
+formula_mnlogit_train,0.66125,,,,800

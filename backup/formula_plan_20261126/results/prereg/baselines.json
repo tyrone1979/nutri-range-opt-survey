@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-11-24T03:14:00Z",
+  "status": "preregistered",
+  "note": "Formula must beat these on food holdout (primary table). Thresholds fit on train only.",
+  "baselines": [
+    {
+      "id": "majority",
+      "name": "Majority class",
+      "rule": "Always predict the family with highest frequency of best_family on the training set."
+    },
+    {
+      "id": "best_rep",
+      "name": "Best representative",
+      "rule": "On train, pick the single representative with highest mean ever_hit then final_hit then final_fsc across instances; always predict that family."
+    },
+    {
+      "id": "rule_m_band",
+      "name": "Dim-bandwidth rule",
+      "rule": "Fit on train only: if m >= m_star predict A_dominance elif rel_band_mean <= t_star predict C_feasibility elif rel_band_mean >= u_star predict D_constructive else B_reference. Thresholds m_star,t_star,u_star chosen by train CV accuracy; frozen before holdout."
+    }
+  ],
+  "optional_appendix": [
+    {
+      "id": "classic_as_rf",
+      "name": "RF algorithm selection",
+      "rule": "Random forest on same features; reported only in appendix if used."
+    }
+  ]
+}

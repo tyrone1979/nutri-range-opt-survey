@@ -1,0 +1,9 @@
+model,acc,boot_mean,ci95_lo,ci95_hi,n,n_success,split
+formula_mnlogit,0.7,0.7026999999999999,0.4,1.0,10,7,agreement_subset
+majority,1.0,1.0,1.0,1.0,10,10,agreement_subset
+best_rep,0.0,0.0,0.0,0.0,10,0,agreement_subset
+rule_m_band,0.8,0.8025,0.5,1.0,10,8,agreement_subset
+formula_mnlogit,0.425,0.42378750000000004,0.275,0.575,40,17,full_suite
+majority,0.925,0.9252999999999999,0.825,1.0,40,37,full_suite
+best_rep,0.075,0.07470000000000002,0.0,0.175,40,3,full_suite
+rule_m_band,0.65,0.6503125,0.5,0.8,40,26,full_suite
